@@ -25,6 +25,7 @@ function Shell() {
       <Route path="/students" element={<Students />} />
       <Route path="/individuals" element={<Individuals />} />
       <Route path="/business" element={<Business />} />
+      <Route path="/shop" element={<Collectors />} />
       <Route path="/collectors" element={<Collectors />} />
       <Route path="/work" element={<Work />} />
       <Route path="/lab" element={<Lab />} />

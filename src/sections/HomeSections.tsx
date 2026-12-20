@@ -53,7 +53,7 @@ const DOORS = [
   { to: '/students', k: 'students', mood: 'focus' },
   { to: '/individuals', k: 'individuals', mood: 'wink' },
   { to: '/business', k: 'business', mood: 'smug' },
-  { to: '/collectors', k: 'collectors', mood: 'wow' },
+  { to: '/shop', k: 'collectors', mood: 'wow' },
 ] as const;
 
 export function Doors() {

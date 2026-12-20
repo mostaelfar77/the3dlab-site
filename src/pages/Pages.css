@@ -91,3 +91,17 @@ html[lang="ar"] .specs dd { font-family: var(--arabic); }
 @media (max-width: 760px) { .rb { grid-template-columns: 1fr; } }
 .ph .display-xl { font-size: clamp(50px, 7.6vw, 116px); max-width: 9.5em; }
 html[lang="ar"] .ph .display-xl { font-size: clamp(44px, 6.4vw, 100px); }
+
+/* Shop the lab */
+.shop-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.shop-card { padding: 22px; display: grid; gap: 10px; align-content: start; justify-items: start; transition: transform .45s var(--ease-spring), border-color .3s; }
+.shop-card:hover { transform: translateY(-5px); border-color: var(--orange); }
+.shop-art { width: 100%; aspect-ratio: 16 / 9; border-radius: var(--r-md); display: grid; place-items: center; background: repeating-linear-gradient(to bottom, var(--surface-2) 0 6px, color-mix(in srgb, var(--surface-2) 70%, var(--line)) 6px 7px); }
+.shop-art svg { width: 46%; height: auto; max-height: 80%; }
+.shop-status { font: 600 11px var(--mono); padding: 4px 8px; border-radius: var(--r-xs); background: var(--yellow); color: var(--navy); }
+html[lang="ar"] .shop-status { font-family: var(--arabic); font-size: 12px; }
+.shop-status.is-soon { background: var(--surface-2); color: var(--ink); border: 1px dashed var(--line-strong); }
+.shop-card p { color: var(--ink-muted); font-size: 15px; margin-bottom: 6px; }
+.shop-custom { margin-top: 32px; max-width: none; }
+@media (max-width: 1000px) { .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .shop-grid { grid-template-columns: 1fr; } }

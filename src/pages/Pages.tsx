@@ -184,15 +184,47 @@ function KitCard() {
     </svg>
   );
 }
+function LineArt({ k }: { k: string }) {
+  // Small original drawings, one per line, in brand colours.
+  const O = 'var(--orange)', Y = 'var(--yellow)', I = 'var(--ink)';
+  switch (k) {
+    case 'kit': return (<svg viewBox="0 0 120 90" aria-hidden="true"><rect x="4" y="4" width="112" height="82" rx="8" fill="none" stroke={O} strokeWidth="4" /><path d="M4 45H116M60 4V86" stroke={O} strokeWidth="3" /><path d="M14 36q3-12 16-13l12-7h16l8 7q9 1 10 7v6H14z" fill={O} /><circle cx="78" cy="66" r="8" fill={O} /><circle cx="100" cy="66" r="8" fill={O} /><circle cx="78" cy="66" r="3" fill={Y} /><circle cx="100" cy="66" r="3" fill={Y} /></svg>);
+    case 'buddy': return <IsoCube size={96} mood="wink" />;
+    case 'key': return (<svg viewBox="0 0 120 90" aria-hidden="true"><circle cx="26" cy="26" r="14" fill="none" stroke={I} strokeWidth="4" /><rect x="36" y="22" width="70" height="46" rx="10" fill={O} transform="rotate(12 36 22)" /><path d="M58 40l26 6-4 18-26-6z" fill={Y} transform="rotate(12 36 22)" /><circle cx="50" cy="32" r="4" fill="var(--bg)" /></svg>);
+    case 'fan': return (<svg viewBox="0 0 120 90" aria-hidden="true"><rect x="30" y="72" width="60" height="10" rx="3" fill={I} /><path d="M60 8l9 19 21 3-15 15 4 21-19-10-19 10 4-21-15-15 21-3z" fill={Y} stroke={O} strokeWidth="3" strokeLinejoin="round" /></svg>);
+    case 'drop': return (<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M20 14h64l18 31-18 31H20z" fill={O} /><circle cx="86" cy="45" r="5" fill="var(--bg)" /><text x="50" y="52" textAnchor="middle" fontFamily="var(--mono)" fontWeight="600" fontSize="17" fill="var(--on-accent)">01/25</text></svg>);
+    default: return (<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M50 52l20-20M44 40l-10 10a12 12 0 0 0 17 17l10-10M76 50l10-10a12 12 0 0 0-17-17l-10 10" fill="none" stroke={O} strokeWidth="6" strokeLinecap="round" /></svg>);
+  }
+}
 export function Collectors() {
   const { t, lang } = useStore(); const p = t.pages.collectors;
   useReveal([lang]);
   return (<>
     <PageHero title={p.title} lead={p.lead} mood="wow">
-      <WhatsAppButton label={p.waitlist} message={p.waMsg} />
+      <WhatsAppButton label={p.order} message={`${t.quote.msg.head}`} />
+      <a className="btn btn-ghost" href={`https://instagram.com/${SITE.instagram}`} target="_blank" rel="noopener"><span className="btn-label">{p.follow}</span></a>
     </PageHero>
-    <section className="section kit" data-kubo="filament" data-kubo-mood="wow">
-      <div className="wrap kit-grid">
+    <section className="section" data-kubo="filament" data-kubo-mood="wink" style={{ paddingTop: 0 }}>
+      <div className="wrap">
+        <div className="shop-grid">
+          {p.lines.map((l, i) => (
+            <article key={l.k} className={`shop-card card shop-${l.k}`} data-reveal={(i % 3) * 80}>
+              <div className="shop-art" aria-hidden="true"><LineArt k={l.k} /></div>
+              <span className={`shop-status${l.k === 'kit' ? ' is-soon' : ''}`}>{l.s}</span>
+              <h3 className="h2">{l.t}</h3>
+              <p>{l.d}</p>
+              {l.k === 'drop'
+                ? <a className="btn btn-ghost btn-sm" href={`https://instagram.com/${SITE.instagram}`} target="_blank" rel="noopener"><span className="btn-label">{p.follow}</span></a>
+                : <WhatsAppButton size="sm" variant={l.k === 'kit' ? 'ghost' : 'primary'} label={l.k === 'any' ? p.link : l.k === 'kit' ? p.waitlist : p.order} message={l.k === 'kit' ? p.waMsg : l.wa} />}
+            </article>
+          ))}
+        </div>
+        <p className="shop-custom lead" data-reveal>{p.custom}</p>
+      </div>
+    </section>
+    <section className="section kit" data-kubo="exploded" data-kubo-mood="wow">
+      <div className="wrap"><SectionHead title={p.kitTitle} /></div>
+      <div className="wrap kit-grid" style={{ marginTop: 40 }}>
         <div className="kit-art card" data-reveal data-cursor="dim" data-dim="A5 card · 148 × 210 mm"><KitCard /></div>
         <ol className="kit-how">{p.how.map((h, i) => (<li key={h.t} data-reveal={i * 100}><span className="kit-n ltr layered">{i + 1}</span><div><b className="h2">{h.t}</b><p>{h.d}</p></div></li>))}</ol>
       </div>

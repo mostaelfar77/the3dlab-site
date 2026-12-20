@@ -34,7 +34,7 @@ export function Footer() {
             <TLink to="/students">{t.nav.students}</TLink>
             <TLink to="/individuals">{t.nav.individuals}</TLink>
             <TLink to="/business">{t.nav.business}</TLink>
-            <TLink to="/collectors">{t.nav.collectors}</TLink>
+            <TLink to="/shop">{t.nav.collectors}</TLink>
             <TLink to="/work">{t.nav.work}</TLink>
             <TLink to="/lab">{t.nav.lab}</TLink>
             <TLink to="/quote">{t.nav.quote}</TLink>

@@ -12,7 +12,7 @@ import './Header.css';
 
 const NAV = [
   ['/students', 'students'], ['/individuals', 'individuals'], ['/business', 'business'],
-  ['/collectors', 'collectors'], ['/work', 'work'], ['/lab', 'lab'],
+  ['/shop', 'collectors'], ['/work', 'work'], ['/lab', 'lab'],
 ] as const;
 
 export function Header() {

@@ -3,7 +3,7 @@ export const strings = {
   en: {
     meta: { title: 'The3DLab | Precision, printed. 3D printing in New Cairo' },
     nav: {
-      students: 'Students', individuals: 'Individuals', business: 'Business', collectors: 'Collectors',
+      students: 'Students', individuals: 'Individuals', business: 'Business', collectors: 'Shop the lab',
       work: 'Work', lab: 'The lab', quote: 'Get a price', home: 'Home', menu: 'Menu', close: 'Close',
     },
     ui: {
@@ -27,7 +27,7 @@ export const strings = {
       students: { t: 'Students', d: 'Graduation, mechatronics and architecture projects, on deadline.' },
       individuals: { t: 'Individuals', d: 'Gifts, personalised pieces, repairs and the part you can’t find.' },
       business: { t: 'Business', d: 'Prototypes, branded items and small batches.' },
-      collectors: { t: 'Collectors', d: 'Car Kit Cards: our signature collection.' },
+      collectors: { t: 'Shop the lab', d: 'Kit Cards, Shelf Buddies, keychains, fan pieces and limited drops.' },
       open: 'Open',
     },
     build: {
@@ -104,7 +104,7 @@ export const strings = {
       lead: 'Fill this in and it opens WhatsApp with everything written for you. Attach your file there.',
       name: 'Your name', namePh: 'So we know who we’re talking to',
       type: 'What are you printing?',
-      types: { student: 'University project', personal: 'Gift or personal piece', part: 'Replacement or custom part', business: 'Business order', kit: 'Kit Card' },
+      types: { student: 'University project', personal: 'Gift or personal piece', part: 'Replacement or custom part', business: 'Business order', kit: 'A piece from the shop' },
       material: 'Material', materialHelp: 'Help me choose',
       colours: 'Colour(s)', coloursPh: 'e.g. black, or white + orange',
       size: 'Roughly how big?', sizes: { s: 'Palm-sized', m: 'Up to 15 cm', l: 'Up to 25 cm', xl: 'Bigger (split into parts)' },
@@ -179,16 +179,27 @@ export const strings = {
         ],
       },
       collectors: {
-        title: 'Kit Cards.',
-        lead: 'Our signature line: cars that come flat on a printed card, like a model kit. Snap the parts off, click them together, display it.',
+        title: 'Shop the lab.',
+        lead: 'Ready-made pieces from our own collections, printed to order in New Cairo. Order on WhatsApp; most pieces are ready in 2–3 days.',
+        lines: [
+          { k: 'kit', t: 'Kit Cards', d: 'Our signature line: cars that come flat on a printed card, like a model kit. Snap the parts off, click them together, display it.', s: 'Coming soon', wa: 'Hi The3DLab, I’m interested in Kit Cards.' },
+          { k: 'buddy', t: 'Shelf Buddies', d: 'Little desk and shelf companions with personality. Pick the character and the colours.', s: 'Order now', wa: 'Hi The3DLab, I’d like to order a Shelf Buddy.' },
+          { k: 'key', t: 'Football keychains', d: 'Keychains that double as a phone stand, in your team’s colours. Add a name or a number.', s: 'Order now', wa: 'Hi The3DLab, I’d like a football keychain.' },
+          { k: 'fan', t: 'Fan figures & decor', d: 'Desk and shelf pieces for the things you love: figures, stands, signs and display pieces.', s: 'Order now', wa: 'Hi The3DLab, I’d like a fan piece.' },
+          { k: 'drop', t: 'Limited drops', d: 'Small numbered runs of new designs, announced first on Instagram. When they’re gone, they’re gone.', s: 'On Instagram', wa: 'Hi The3DLab, tell me about the next drop.' },
+          { k: 'any', t: 'Anything else', d: 'Saw something online? Send the link from MakerWorld, Printables or Thingiverse and we’ll print it for you.', s: 'Send a link', wa: 'Hi The3DLab, I found a model I’d like printed: ' },
+        ],
+        order: 'Order on WhatsApp', follow: 'Follow on Instagram', link: 'Send a link',
+        kitTitle: 'Kit Cards: snap, click, display.',
         how: [
           { t: 'Snap', d: 'Every part comes on one printed frame.' },
           { t: 'Click', d: 'No glue, no tools. Parts press-fit together.' },
           { t: 'Display', d: 'A finished car for your desk or shelf.' },
         ],
-        soon: 'The first collection is in the works.',
-        waitlist: 'Join the waitlist on WhatsApp',
+        soon: 'The first Kit Cards collection is in the works.',
+        waitlist: 'Join the Kit Cards waitlist',
         waMsg: 'Hi The3DLab, add me to the Kit Cards waitlist.',
+        custom: 'Every piece can be personalised: colours, names, numbers. Just say so in your message.',
       },
       work: {
         title: 'What we print.',
@@ -255,7 +266,7 @@ export const strings = {
   ar: {
     meta: { title: 'The3DLab | الدقة، مطبوعة. طباعة ثلاثية الأبعاد في القاهرة الجديدة' },
     nav: {
-      students: 'الطلبة', individuals: 'الأفراد', business: 'الشركات', collectors: 'الهواة',
+      students: 'الطلبة', individuals: 'الأفراد', business: 'الشركات', collectors: 'محل المعمل',
       work: 'شغلنا', lab: 'المعمل', quote: 'اعرف السعر', home: 'الرئيسية', menu: 'القائمة', close: 'إغلاق',
     },
     ui: {
@@ -279,7 +290,7 @@ export const strings = {
       students: { t: 'الطلبة', d: 'مشاريع تخرج، ميكاترونكس وعمارة، في ميعادها.' },
       individuals: { t: 'الأفراد', d: 'هدايا، قطع بإسمك، تصليحات، والقطعة اللي مش لاقيها.' },
       business: { t: 'الشركات', d: 'نماذج أولية، منتجات بالبراند، وكميات صغيرة.' },
-      collectors: { t: 'الهواة', d: 'كيت كاردز للعربيات: المجموعة المميزة بتاعتنا.' },
+      collectors: { t: 'محل المعمل', d: 'كيت كاردز، Shelf Buddies، ميداليات، قطع للفانز ودروبس محدودة.' },
       open: 'افتح',
     },
     build: {
@@ -356,7 +367,7 @@ export const strings = {
       lead: 'املا الفورم وهيفتحلك واتساب وكل حاجة مكتوبة. ابعت ملفك هناك.',
       name: 'اسمك', namePh: 'عشان نعرف بنكلم مين',
       type: 'هتطبع إيه؟',
-      types: { student: 'مشروع جامعة', personal: 'هدية أو حاجة شخصية', part: 'قطعة غيار أو قطعة مخصوصة', business: 'طلب لشركة', kit: 'كيت كارد' },
+      types: { student: 'مشروع جامعة', personal: 'هدية أو حاجة شخصية', part: 'قطعة غيار أو قطعة مخصوصة', business: 'طلب لشركة', kit: 'قطعة من المحل' },
       material: 'الخامة', materialHelp: 'ساعدوني أختار',
       colours: 'اللون/الألوان', coloursPh: 'مثلًا أسود، أو أبيض + برتقاني',
       size: 'الحجم تقريبًا؟', sizes: { s: 'قد كف الإيد', m: 'لحد ١٥ سم', l: 'لحد ٢٥ سم', xl: 'أكبر (هتتقسم أجزاء)' },
@@ -431,16 +442,27 @@ export const strings = {
         ],
       },
       collectors: {
-        title: 'كيت كاردز.',
-        lead: 'المجموعة المميزة بتاعتنا: عربيات بتيجي مفرودة على كارت مطبوع زي الموديل كيت. افصل القطع، ركّبها في بعض، واعرضها.',
+        title: 'محل المعمل.',
+        lead: 'قطع جاهزة من مجموعاتنا، بتتطبع حسب الطلب في القاهرة الجديدة. اطلب على واتساب، وأغلب القطع بتجهز في ٢–٣ أيام.',
+        lines: [
+          { k: 'kit', t: 'كيت كاردز', d: 'المجموعة المميزة بتاعتنا: عربيات بتيجي مفرودة على كارت مطبوع زي الموديل كيت. افصل القطع، ركّبها، واعرضها.', s: 'قريبًا', wa: 'أهلًا The3DLab، مهتم بالكيت كاردز.' },
+          { k: 'buddy', t: 'Shelf Buddies', d: 'رفقا صغيرين للمكتب والرف ليهم شخصية. اختار الشخصية والألوان.', s: 'اطلب دلوقتي', wa: 'أهلًا The3DLab، عايز أطلب Shelf Buddy.' },
+          { k: 'key', t: 'ميداليات كورة', d: 'ميدالية بتقف كحامل موبايل، بألوان فريقك. ضيف اسم أو رقم.', s: 'اطلب دلوقتي', wa: 'أهلًا The3DLab، عايز ميدالية كورة.' },
+          { k: 'fan', t: 'مجسمات وديكور للفانز', d: 'قطع للمكتب والرف للحاجات اللي بتحبها: مجسمات، ستاندات، لافتات وقطع عرض.', s: 'اطلب دلوقتي', wa: 'أهلًا The3DLab، عايز قطعة للفانز.' },
+          { k: 'drop', t: 'دروبس محدودة', d: 'كميات صغيرة مترقمة من تصميمات جديدة، بنعلن عنها الأول على إنستجرام. لما تخلص، بتخلص.', s: 'على إنستجرام', wa: 'أهلًا The3DLab، قولي على الدروب الجاي.' },
+          { k: 'any', t: 'أي حاجة تانية', d: 'شفت حاجة أونلاين؟ ابعت اللينك من MakerWorld أو Printables أو Thingiverse وإحنا نطبعهالك.', s: 'ابعت لينك', wa: 'أهلًا The3DLab، لقيت موديل عايز أطبعه: ' },
+        ],
+        order: 'اطلب على واتساب', follow: 'تابعنا على إنستجرام', link: 'ابعت لينك',
+        kitTitle: 'كيت كاردز: افصل، ركّب، اعرض.',
         how: [
           { t: 'افصل', d: 'كل القطع على فريم مطبوع واحد.' },
           { t: 'ركّب', d: 'من غير غرا ولا عدة. القطع بتدخل في بعض.' },
           { t: 'اعرض', d: 'عربية كاملة لمكتبك أو رفّك.' },
         ],
-        soon: 'أول مجموعة بتتجهز.',
-        waitlist: 'سجّل في قائمة الانتظار على واتساب',
+        soon: 'أول مجموعة كيت كاردز بتتجهز.',
+        waitlist: 'سجّل في انتظار الكيت كاردز',
         waMsg: 'أهلًا The3DLab، ضيفني على قائمة انتظار الكيت كاردز.',
+        custom: 'كل قطعة ينفع تتخصص: ألوان، أسماء، أرقام. قولها بس في رسالتك.',
       },
       work: {
         title: 'بنطبع إيه.',
