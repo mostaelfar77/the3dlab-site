@@ -4,6 +4,7 @@ import { Scene } from './Scene';
 import { PresentationControls } from '@react-three/drei';
 import * as THREE from 'three';
 import { gearShape, BRAND } from './common';
+import { isTouch } from '../lib/device';
 import { useStore } from '../lib/store';
 import { sound } from '../lib/sound';
 
@@ -61,9 +62,13 @@ export default function FilamentObject({ colors, material }: { colors: string[];
       <directionalLight position={[-3, 5, 4]} intensity={2.4} />
       <directionalLight position={[3, -1, 2]} intensity={0.6} color="#9fb4ff" />
       <directionalLight position={[0, 2, -3]} intensity={0.9} color={BRAND.yellow} />
-      <PresentationControls global={false} cursor={false} snap speed={1.5} polar={[-0.6, 0.6]}>
-        <Gear colors={colors} finish={FINISH[material]} draft={draft} />
-      </PresentationControls>
+      {isTouch
+        ? <Gear colors={colors} finish={FINISH[material]} draft={draft} />
+        : (
+          <PresentationControls global={false} cursor={false} snap speed={1.5} polar={[-0.6, 0.6]}>
+            <Gear colors={colors} finish={FINISH[material]} draft={draft} />
+          </PresentationControls>
+        )}
     </Scene>
   );
 }

@@ -23,16 +23,18 @@ function Throttle({ fps, on }: { fps: number; on: boolean }) {
 export function Scene({ children, camera, onCreated }: { children: ReactNode; camera: CameraProps; onCreated?: (s: RootState) => void }) {
   const active = useContext(ActiveCtx);
   const [ratio, setRatio] = useState(dpr());
+  const [gen, setGen] = useState(0); // bumped after a lost GPU context to rebuild the scene
   const low = lowPower();
   return (
     <Canvas
+      key={gen}
       flat
       dpr={ratio}
       frameloop={!active ? 'never' : low ? 'demand' : 'always'}
       camera={camera}
       gl={{ antialias: !low, alpha: true, powerPreference: 'high-performance', stencil: false }}
       onCreated={(s) => {
-        s.gl.domElement.addEventListener('webglcontextlost', e => e.preventDefault());
+        s.gl.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); setTimeout(() => setGen(g => g + 1), 250); });
         onCreated?.(s);
       }}
     >

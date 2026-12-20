@@ -2,7 +2,7 @@ import { lazy, useEffect, useRef } from 'react';
 import { useStore } from '../lib/store';
 import { useLoaded } from '../lib/loaded';
 import { gsap, ScrollTrigger } from '../lib/scroll';
-import { reducedMotion } from '../lib/device';
+import { reducedMotion, isTouch } from '../lib/device';
 import { Kinetic } from '../components/Kinetic';
 import { WhatsAppButton, LinkButton } from '../components/Buttons';
 import { Lazy3D } from '../components/Lazy3D';
@@ -53,7 +53,7 @@ export function Hero() {
             <HeroCube awake={loaded} />
           </Lazy3D>
           <span className="hero-shadow" aria-hidden="true" />
-          <span className="hero-grab small hero-fade">{t.hero.grab}</span>
+          <span className="hero-grab small hero-fade">{isTouch ? t.hero.tap : t.hero.grab}</span>
         </div>
       </div>
       <div className="wrap hero-foot hero-fade">

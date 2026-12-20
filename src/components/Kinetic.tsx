@@ -33,12 +33,12 @@ export function Kinetic({ text, as = 'h2', className = '', delay = 0, immediate 
 // Scroll reveal for anything with [data-reveal]
 export function useReveal(deps: unknown[] = []) {
   useEffect(() => {
-    const els = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]:not(.in)'));
-    if (reducedMotion()) { els.forEach(e => e.classList.add('in')); return; }
+    const els = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]:not([data-in])'));
+    if (reducedMotion()) { els.forEach(e => e.setAttribute('data-in', '')); return; }
     const io = new IntersectionObserver(entries => entries.forEach(en => {
       if (en.isIntersecting) {
         const d = Number((en.target as HTMLElement).dataset.reveal || 0);
-        setTimeout(() => en.target.classList.add('in'), d);
+        setTimeout(() => en.target.setAttribute('data-in', ''), d);
         io.unobserve(en.target);
       }
     }), { rootMargin: '0px 0px -8% 0px' });

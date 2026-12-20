@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef } from 'react';
+import { isTouch } from '../lib/device';
 import { useFrame } from '@react-three/fiber';
 import { PresentationControls } from '@react-three/drei';
 import { Scene } from './Scene';
@@ -38,7 +39,7 @@ function Eye({ x }: { x: number }) {
   );
 }
 
-function Cube({ awake, draft }: { awake: boolean; draft: boolean }) {
+function Cube({ awake, draft, spin }: { awake: boolean; draft: boolean; spin: { current: number } }) {
   const group = useRef<THREE.Group>(null);
   const face = useRef<THREE.Group>(null);
   const blink = useRef({ next: 2.5, t: 0 });
@@ -63,8 +64,11 @@ function Cube({ awake, draft }: { awake: boolean; draft: boolean }) {
   useFrame((state, dt) => {
     const g = group.current; if (!g) return;
     const t = state.clock.elapsedTime;
-    g.position.y = Math.sin(t * 1.1) * 0.06;
-    g.rotation.y += ((pointer.x * 0.25) - (g.rotation.y)) * 0.04;
+    // a tap adds a spin + hop that decays (touch screens play by tapping, not dragging)
+    spin.current = Math.max(0, spin.current - dt * 1.6);
+    const s = spin.current, ease = 1 - (1 - s) ** 3;
+    g.position.y = Math.sin(t * 1.1) * 0.06 + Math.sin(s * Math.PI) * 0.45;
+    g.rotation.y += ((pointer.x * 0.25 + ease * Math.PI * 2) - (g.rotation.y)) * (s > 0 ? 0.25 : 0.04);
     g.rotation.x += ((pointer.y * 0.12) - g.rotation.x) * 0.04;
     // eyes open after the loader, then blink every few seconds
     const f = face.current; if (!f) return;
@@ -89,16 +93,21 @@ function Cube({ awake, draft }: { awake: boolean; draft: boolean }) {
 
 export default function HeroCube({ awake }: { awake: boolean }) {
   const { draft } = useStore();
+  const spin = useRef(0);
+  const tap = () => { spin.current = 1; sound.play('tumble'); };
+  const cube = <Cube awake={awake} draft={draft} spin={spin} />;
   return (
     <Scene camera={{ position: [0, 0.4, 7.2], fov: 32 }}>
       <ambientLight intensity={1.15} />
       <directionalLight position={[-4, 7, 5]} intensity={1.9} />
       <directionalLight position={[5, -1, 2]} intensity={0.35} color="#9fb4ff" />
-      <PresentationControls global={false} cursor={false} snap speed={1.4} zoom={1} rotation={[0, 0, 0]} polar={[-0.5, 0.5]} azimuth={[-Infinity, Infinity]}>
-        <group onPointerDown={() => sound.play('click')}>
-        <Cube awake={awake} draft={draft} />
-        </group>
-      </PresentationControls>
+      {isTouch
+        ? <group onClick={tap}>{cube}</group>
+        : (
+          <PresentationControls global={false} cursor={false} snap speed={1.4} zoom={1} rotation={[0, 0, 0]} polar={[-0.5, 0.5]} azimuth={[-Infinity, Infinity]}>
+            <group onPointerDown={() => sound.play('click')} onDoubleClick={tap}>{cube}</group>
+          </PresentationControls>
+        )}
     </Scene>
   );
 }

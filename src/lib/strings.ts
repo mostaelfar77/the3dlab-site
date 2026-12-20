@@ -18,7 +18,7 @@ export const strings = {
       title: 'Precision, printed.',
       lead: 'A 3D printing lab in New Cairo. Graduation projects, prototypes, gifts and parts, printed to ±0.1 mm in five materials and up to four colours.',
       specs: ['256 mm build cube', '5 materials', 'Up to 4 colours', 'Ready in 2–3 days'],
-      grab: 'Grab the cube',
+      grab: 'Grab the cube', tap: 'Tap the cube',
     },
     season: 'Project season: print slots fill fast. Send your file early, especially if your discussion is close.',
     doors: {
@@ -270,7 +270,7 @@ export const strings = {
       title: 'الدقة، مطبوعة.',
       lead: 'معمل طباعة ثلاثية الأبعاد في القاهرة الجديدة. مشاريع تخرج، نماذج أولية، هدايا وقطع غيار، بدقة ±٠٫١ ملّي، بخمس خامات ولحد أربع ألوان.',
       specs: ['مكعب طباعة ٢٥٦ ملّي', '٥ خامات', 'لحد ٤ ألوان', 'جاهزة في ٢–٣ أيام'],
-      grab: 'امسك المكعب',
+      grab: 'امسك المكعب', tap: 'دوس على المكعب',
     },
     season: 'موسم المشاريع: مواعيد الطباعة بتتحجز بسرعة. ابعت ملفك بدري، خصوصًا لو المناقشة قرّبت.',
     doors: {

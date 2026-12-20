@@ -122,9 +122,9 @@ html[lang="ar"] .lead { line-height: 1.75; }
 /* Cards */
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
 
-/* Reveal helpers (JS adds .in) */
+/* Reveal helpers (JS adds data-in, an attribute React never rewrites) */
 [data-reveal] { opacity: 0; transform: translateY(24px); }
-[data-reveal].in { opacity: 1; transform: none; transition: opacity .9s var(--ease-out), transform .9s var(--ease-out); }
+[data-reveal][data-in] { opacity: 1; transform: none; transition: opacity .9s var(--ease-out), transform .9s var(--ease-out); }
 
 /* Draft mode (easter egg) */
 html.draft { --bg: #0B2A6B; --surface: #0E3380; --surface-2: #0E3380; --ink: #CFE3FF; --ink-muted: #8DB6F0; --line: #3E6FC4; --line-strong: #8DB6F0; --orange: transparent; --yellow: transparent; --orange-ink: #CFE3FF; --on-accent: #CFE3FF; --navy: #0B2A6B; }
@@ -136,3 +136,5 @@ html.draft body::after { content: "DRAFT MODE  ·  ESC TO EXIT"; position: fixed
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   [data-reveal] { opacity: 1; transform: none; }
 }
+/* On touch screens, swiping over a 3D scene scrolls the page; taps still reach the scene. */
+@media (pointer: coarse) { .hero-canvas canvas, .fil-stage canvas, .bs-canvas canvas, .xp-stage canvas { touch-action: pan-y !important; } }
