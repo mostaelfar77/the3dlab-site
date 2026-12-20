@@ -14,7 +14,7 @@ export const SITE = {
   // Optional: an email copy of every quote request. Set to a FormSubmit AJAX URL
   // (https://formsubmit.co/ajax/<your-email>) or any endpoint that accepts JSON POSTs.
   // Empty string = WhatsApp only.
-  leadEmailEndpoint: '',
+  leadEmailEndpoint: 'https://formsubmit.co/ajax/the3dlab.company@gmail.com',
 };
 
 export const waLink = (text: string) => `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
