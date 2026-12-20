@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef } from 'react';
-import { useFrame } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import { Scene } from './Scene';
 import * as THREE from 'three';
 import { roundedPoly, BRAND } from './common';
@@ -93,6 +93,19 @@ function Tower({ progress, color, draft }: { progress: { current: number }; colo
   );
 }
 
+// Pull the camera back on narrow canvases so the whole build plate always fits.
+function FitCamera() {
+  const { camera, size } = useThree();
+  useEffect(() => {
+    const aspect = size.width / Math.max(1, size.height);
+    const k = aspect >= 1.25 ? 1 : Math.min(1.9, 1.25 / aspect * 1.08);
+    camera.position.set(4.8 * k, 2.9 * k, 5.8 * k);
+    camera.lookAt(0, -0.35, 0);
+    camera.updateProjectionMatrix();
+  }, [camera, size.width, size.height]);
+  return null;
+}
+
 export default function PrintTower({ progress, color }: { progress: { current: number }; color: string }) {
   const { draft } = useStore();
   return (
@@ -100,6 +113,7 @@ export default function PrintTower({ progress, color }: { progress: { current: n
       <ambientLight intensity={0.85} />
       <directionalLight position={[-4, 7, 3]} intensity={2.1} />
       <directionalLight position={[5, 2, -3]} intensity={0.6} color="#9fb4ff" />
+      <FitCamera />
       <Tower progress={progress} color={color} draft={draft} />
     </Scene>
   );

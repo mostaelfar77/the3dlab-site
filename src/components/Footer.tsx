@@ -5,7 +5,7 @@ import { Kinetic } from './Kinetic';
 import { WhatsAppButton, LinkButton } from './Buttons';
 import { TLink } from './Transition';
 import { IsoCube } from './IsoCube';
-import { IconInsta, IconChat } from './Icons';
+import { IconInsta, IconChat, IconMail } from './Icons';
 import './Footer.css';
 
 export function Footer() {
@@ -42,6 +42,7 @@ export function Footer() {
           <div className="ft-contact">
             <a href={waLink(`${t.quote.msg.head}`)} target="_blank" rel="noopener" className="ft-c"><IconChat /><span className="ltr">{SITE.whatsappDisplay}</span></a>
             <a href={`https://instagram.com/${SITE.instagram}`} target="_blank" rel="noopener" className="ft-c"><IconInsta /><span className="ltr">@{SITE.instagram}</span></a>
+            <a href={`mailto:${SITE.email}`} className="ft-c"><IconMail /><span className="ltr">{SITE.email}</span></a>
             <p className="small">{t.footer.pickup}</p>
           </div>
         </div>

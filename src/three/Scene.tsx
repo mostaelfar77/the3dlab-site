@@ -32,7 +32,7 @@ export function Scene({ children, camera, onCreated }: { children: ReactNode; ca
       dpr={ratio}
       frameloop={!active ? 'never' : low ? 'demand' : 'always'}
       camera={camera}
-      gl={{ antialias: !low, alpha: true, powerPreference: 'high-performance', stencil: false }}
+      gl={{ antialias: true, alpha: true, powerPreference: 'high-performance', stencil: false }}
       onCreated={(s) => {
         s.gl.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); setTimeout(() => setGen(g => g + 1), 250); });
         onCreated?.(s);

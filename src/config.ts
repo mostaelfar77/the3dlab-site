@@ -6,6 +6,7 @@ export const SITE = {
   whatsapp: '201202504666',
   whatsappDisplay: '+20 120 250 4666',
   instagram: 'the3dlab.eg',
+  email: 'the3dlab.company@gmail.com',
   location: { en: 'New Cairo', ar: 'القاهرة الجديدة' },
   materials: ['PLA', 'PETG', 'TPU', 'ABS', 'ASA'] as const,
   buildVolumeMm: 256,

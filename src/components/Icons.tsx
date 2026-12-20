@@ -24,5 +24,8 @@ export const IconClose = () => (<svg viewBox="0 0 24 24" aria-hidden="true"><pat
 export const IconInsta = () => (
   <svg viewBox="0 0 24 24" aria-hidden="true"><rect {...P} x="3.5" y="3.5" width="17" height="17" rx="5" /><circle {...P} cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" /></svg>
 );
+export const IconMail = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true"><rect {...P} x="3" y="5.5" width="18" height="13" rx="2.5" /><path {...P} d="M3.5 7l8.5 6 8.5-6" /></svg>
+);
 export const IconCheck = () => (<svg viewBox="0 0 24 24" aria-hidden="true"><path {...P} d="M5 12.5l4.5 4.5L19 7.5" /></svg>);
 export const IconPlus = () => (<svg viewBox="0 0 24 24" aria-hidden="true"><path {...P} d="M12 5v14M5 12h14" /></svg>);
