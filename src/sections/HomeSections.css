@@ -131,3 +131,6 @@ html[dir="rtl"] .steps-line { transform-origin: right; }
 .kinetic.layered .kw-i { background: repeating-linear-gradient(to bottom, currentColor 0 .058em, transparent .058em .072em); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-bottom: .04em; }
 .xp-label > div { white-space: normal; width: 190px; }
 .xp-m:empty, .xp-m.is-none { display: none; }
+.xp-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.xp-labels .xp-label { position: absolute; left: 0; top: 0; will-change: transform; }
+.xp-labels .xp-label { line-height: 1.3; } .xp-labels .xp-label > div { display: grid; gap: 3px; justify-items: start; } .xp-labels .xp-m { margin: 0; }
