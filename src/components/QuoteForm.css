@@ -23,3 +23,7 @@
 .qf-send { width: 100%; min-height: 58px; font-size: 17px; }
 .qf > div:has(> .qf-send), .qf .magnet { width: 100%; }
 @media (max-width: 560px) { .qf-two { grid-template-columns: 1fr; } }
+
+.qf-hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.qf input[aria-invalid] { border-color: var(--orange-ink); }
+[dir="rtl"] .qf input[type=email] { text-align: right; }

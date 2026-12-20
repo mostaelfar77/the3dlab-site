@@ -20,6 +20,7 @@ export function QuoteForm({ defaultType = 'student' }: { defaultType?: TypeKey }
   const [file, setFile] = useState<'yes' | 'link' | 'no'>('yes');
   const [link, setLink] = useState('');
   const [sent, setSent] = useState(false);
+  const [emailBad, setEmailBad] = useState(false);
   const linkInfo = useMemo(() => {
     if (!link.trim()) return null;
     try { const u = new URL(link.trim()); const h = HOSTS.find(([d]) => u.hostname.endsWith(d)); return h ? { ok: true, name: h[1] } : { ok: false, name: '' }; }
@@ -30,6 +31,13 @@ export function QuoteForm({ defaultType = 'student' }: { defaultType?: TypeKey }
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     const v = (k: string) => String(f.get(k) || '').trim();
+    const email = v('email');
+    if (!/^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(email)) {
+      setEmailBad(true);
+      (e.currentTarget.elements.namedItem('email') as HTMLInputElement | null)?.focus();
+      return;
+    }
+    setEmailBad(false);
     const lines = [q.msg.head, ''];
     const add = (label: string, val: string) => { if (val) lines.push(`${label}: ${val}`); };
     add(q.msg.name, v('name'));
@@ -47,11 +55,23 @@ export function QuoteForm({ defaultType = 'student' }: { defaultType?: TypeKey }
     const text = lines.join('\n');
     openExternal(waLink(text));
     setSent(true); sound.play('done'); kubo.say(t.kubo.sent, 'wink', 3500);
-    if (SITE.leadEmailEndpoint) {
+    // Email: the customer's confirmation + the owner's copy. Best-effort; WhatsApp is the main channel.
+    if (SITE.requestMailEndpoint) {
+      const payload = {
+        lang, name: v('name'), email, type: q.types[type],
+        material: material === 'help' ? q.materialHelp : material,
+        colours: v('colours'), size: q.sizes[size], qty: v('qty'), date: v('date'),
+        file: q.files[file], link: file === 'link' ? link.trim() : '',
+        uni: type === 'student' ? v('uni') : '', notes: v('notes'), whatsapp: text, website: v('website'),
+      };
+      // text/plain keeps this a "simple" request (no CORS preflight, which Apps Script can't answer)
+      fetch(SITE.requestMailEndpoint, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+        .catch(() => {});
+    } else if (SITE.leadEmailEndpoint) {
       fetch(SITE.leadEmailEndpoint, {
-        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ _subject: `New quote request: ${q.types[type]}`, language: lang, message: text, _template: 'box' }),
-      }).catch(() => { /* WhatsApp is the main channel; the email copy is best-effort */ });
+        method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ _subject: `New quote request: ${q.types[type]}`, _replyto: email, email, language: lang, message: text, _template: 'box' }),
+      }).catch(() => {});
     }
   };
 
@@ -68,6 +88,13 @@ export function QuoteForm({ defaultType = 'student' }: { defaultType?: TypeKey }
         <label htmlFor="qf-name">{q.name}</label>
         <input id="qf-name" name="name" autoComplete="given-name" placeholder={q.namePh} />
       </div>
+      <div className="qf-field">
+        <label htmlFor="qf-email">{q.email}</label>
+        <input id="qf-email" name="email" type="email" inputMode="email" autoComplete="email" dir="ltr" required placeholder={q.emailPh}
+          aria-invalid={emailBad || undefined} aria-describedby={emailBad ? 'qf-email-msg' : undefined} onChange={() => emailBad && setEmailBad(false)} />
+        {emailBad && <p id="qf-email-msg" className="qf-hint is-bad" role="alert">{q.emailBad}</p>}
+      </div>
+      <div className="qf-hp" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
       <fieldset className="qf-field">
         <legend>{q.type}</legend>
         <div className="qf-chips">{(Object.keys(q.types) as TypeKey[]).map(k => chip('type', k, type, setType, q.types[k]))}</div>

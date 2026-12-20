@@ -12,9 +12,11 @@ export const SITE = {
   buildVolumeMm: 256,
   maxColours: 4,
   turnaround: { en: '2–3 days', ar: '٢–٣ أيام' },
-  // Optional: an email copy of every quote request. Set to a FormSubmit AJAX URL
-  // (https://formsubmit.co/ajax/<your-email>) or any endpoint that accepts JSON POSTs.
-  // Empty string = WhatsApp only.
+  // Google Apps Script web app (email/Code.gs) that sends the customer's branded
+  // confirmation and the owner's copy from the3dlab.company@gmail.com.
+  // Empty string = fall back to the FormSubmit copy below.
+  requestMailEndpoint: '',
+  // Fallback: plain email copy to the owner via FormSubmit. Empty string = WhatsApp only.
   leadEmailEndpoint: 'https://formsubmit.co/ajax/the3dlab.company@gmail.com',
 };
 
