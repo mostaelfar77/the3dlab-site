@@ -1,0 +1,9 @@
+.keys { position: fixed; inset: 0; z-index: 1800; display: grid; place-items: center; background: color-mix(in srgb, var(--night) 60%, transparent); backdrop-filter: blur(6px); animation: kfade .25s both; padding: 20px; }
+@keyframes kfade { from { opacity: 0; } }
+.keys-card { width: min(440px, 100%); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 28px; box-shadow: var(--shadow-lift); display: grid; gap: 18px; animation: kup .45s var(--ease-out) both; }
+@keyframes kup { from { transform: translateY(16px) scale(.97); opacity: 0; } }
+.keys-head { display: flex; justify-content: space-between; align-items: center; }
+.keys-list { display: grid; gap: 10px; }
+.keys-list div { display: flex; align-items: center; gap: 14px; }
+.keys-list dd { color: var(--ink-muted); }
+kbd { display: inline-grid; place-items: center; min-width: 30px; height: 30px; padding: 0 8px; border-radius: var(--r-xs); background: var(--surface-2); border: 1px solid var(--line-strong); border-bottom-width: 3px; font: 600 13px var(--mono); }
