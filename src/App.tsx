@@ -11,8 +11,6 @@ import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { Kubo } from './components/Kubo';
 import { Keys } from './components/Keys';
-import ClickSpark from './vendor/reactbits/ClickSpark';
-import { finePointer } from './lib/device';
 import { Home, Students, Individuals, Business, Collectors, Work, Lab, Quote, RejectBin, NotFound } from './pages/Pages';
 
 function Shell() {
@@ -41,7 +39,7 @@ function Shell() {
         <Background />
         <Header />
         <main id="main" key={loc.pathname}>
-          {finePointer ? <ClickSpark sparkColor={['#FF6A1A', '#FFD23F']} sparkCount={7} sparkRadius={22} sparkSize={9} duration={420}>{page}</ClickSpark> : page}
+          {page}
         </main>
         <Footer />
         <Kubo />

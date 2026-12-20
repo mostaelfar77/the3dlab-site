@@ -1,7 +1,7 @@
 .skip { position: fixed; top: -60px; left: 12px; z-index: 3000; background: var(--yellow); color: var(--navy); padding: 10px 14px; border-radius: 8px; font-weight: 600; }
 .skip:focus { top: 12px; }
 .hdr { position: fixed; inset: 0 0 auto 0; z-index: 900; height: var(--header-h); transition: transform .5s var(--ease-out), background-color .4s, border-color .4s; border-bottom: 1px solid transparent; }
-.hdr.is-solid { background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); border-color: var(--line); }
+.hdr.is-solid { background: color-mix(in srgb, var(--bg) 95%, transparent); border-color: var(--line); }
 .hdr.is-hidden { transform: translateY(-100%); }
 .hdr-in { height: 100%; display: flex; align-items: center; gap: 28px; }
 .hdr-logo { color: var(--ink); display: inline-flex; }

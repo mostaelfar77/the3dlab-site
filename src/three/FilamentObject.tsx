@@ -1,16 +1,16 @@
 import { useEffect, useMemo, useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import { Scene } from './Scene';
 import { PresentationControls } from '@react-three/drei';
 import * as THREE from 'three';
 import { gearShape, BRAND } from './common';
-import { dpr } from '../lib/device';
 import { useStore } from '../lib/store';
 import { sound } from '../lib/sound';
 
 export type Finish = { roughness: number; clearcoat: number; transmission: number; squish: boolean };
 export const FINISH: Record<string, Finish> = {
   PLA: { roughness: 0.42, clearcoat: 0.3, transmission: 0, squish: false },
-  PETG: { roughness: 0.18, clearcoat: 0.9, transmission: 0.12, squish: false },
+  PETG: { roughness: 0.18, clearcoat: 0.9, transmission: 0, squish: false },
   TPU: { roughness: 0.85, clearcoat: 0, transmission: 0, squish: true },
   ABS: { roughness: 0.62, clearcoat: 0.1, transmission: 0, squish: false },
   ASA: { roughness: 0.7, clearcoat: 0.05, transmission: 0, squish: false },
@@ -27,7 +27,7 @@ function Gear({ colors, finish, draft }: { colors: string[]; finish: Finish; dra
   }, []);
   const mat = useMemo(() => new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: 0.4 }), []);
   useEffect(() => {
-    mat.roughness = finish.roughness; mat.clearcoat = finish.clearcoat; mat.transmission = finish.transmission; mat.thickness = 0.5;
+    mat.roughness = finish.roughness; mat.clearcoat = finish.clearcoat;
     mat.wireframe = draft; mat.needsUpdate = true;
   }, [finish, draft, mat]);
   useEffect(() => {
@@ -56,14 +56,14 @@ function Gear({ colors, finish, draft }: { colors: string[]; finish: Finish; dra
 export default function FilamentObject({ colors, material }: { colors: string[]; material: keyof typeof FINISH }) {
   const { draft } = useStore();
   return (
-    <Canvas flat dpr={dpr()} camera={{ position: [0, 1.4, 4.4], fov: 32 }} gl={{ antialias: true, alpha: true }} onCreated={({ camera }) => camera.lookAt(0, 0, 0)}>
+    <Scene camera={{ position: [0, 1.4, 4.4], fov: 32 }} onCreated={({ camera }) => camera.lookAt(0, 0, 0)}>
       <ambientLight intensity={0.7} />
       <directionalLight position={[-3, 5, 4]} intensity={2.4} />
       <directionalLight position={[3, -1, 2]} intensity={0.6} color="#9fb4ff" />
-      <pointLight position={[0, 2, -3]} intensity={6} color={BRAND.yellow} distance={8} />
+      <directionalLight position={[0, 2, -3]} intensity={0.9} color={BRAND.yellow} />
       <PresentationControls global={false} cursor={false} snap speed={1.5} polar={[-0.6, 0.6]}>
         <Gear colors={colors} finish={FINISH[material]} draft={draft} />
       </PresentationControls>
-    </Canvas>
+    </Scene>
   );
 }

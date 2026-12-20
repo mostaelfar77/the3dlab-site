@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { PresentationControls, ContactShadows } from '@react-three/drei';
+import { useFrame } from '@react-three/fiber';
+import { PresentationControls } from '@react-three/drei';
+import { Scene } from './Scene';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import * as THREE from 'three';
 import { layerTexture, BRAND } from './common';
-import { dpr } from '../lib/device';
 import { useStore } from '../lib/store';
 import { sound } from '../lib/sound';
 
@@ -90,15 +90,15 @@ function Cube({ awake, draft }: { awake: boolean; draft: boolean }) {
 export default function HeroCube({ awake }: { awake: boolean }) {
   const { draft } = useStore();
   return (
-    <Canvas flat dpr={dpr()} camera={{ position: [0, 0.4, 7.2], fov: 32 }} gl={{ antialias: true, alpha: true }} shadows={false}
-      onPointerDown={() => sound.play('click')}>
+    <Scene camera={{ position: [0, 0.4, 7.2], fov: 32 }}>
       <ambientLight intensity={1.15} />
       <directionalLight position={[-4, 7, 5]} intensity={1.9} />
       <directionalLight position={[5, -1, 2]} intensity={0.35} color="#9fb4ff" />
       <PresentationControls global={false} cursor={false} snap speed={1.4} zoom={1} rotation={[0, 0, 0]} polar={[-0.5, 0.5]} azimuth={[-Infinity, Infinity]}>
+        <group onPointerDown={() => sound.play('click')}>
         <Cube awake={awake} draft={draft} />
+        </group>
       </PresentationControls>
-      <ContactShadows position={[0, -1.9, 0]} opacity={0.35} scale={8} blur={2.6} far={4} color={BRAND.night} />
-    </Canvas>
+    </Scene>
   );
 }

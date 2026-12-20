@@ -2,7 +2,7 @@
 .shead { display: grid; gap: 18px; max-width: 760px; }
 .shead.is-center { margin-inline: auto; text-align: center; justify-items: center; }
 .kinetic .kw { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
-.kinetic .kw-i { display: inline-block; will-change: transform; }
+.kinetic .kw-i { display: inline-block; }
 
 /* Season marquee */
 .season { background: var(--yellow); color: var(--navy); overflow: hidden; border-block: 1px solid color-mix(in srgb, var(--navy) 18%, transparent); }
@@ -49,7 +49,7 @@ html[dir="rtl"] .door:hover .door-go { transform: translateX(-4px); }
 .bs-canvas, .bs-fallback { position: absolute; inset: 0; }
 .bs-rail { position: absolute; inset-inline-start: 0; top: 10%; bottom: 10%; width: 2px; background: var(--line); }
 .bs-rail span { position: absolute; inset: 0; background: var(--orange); transform-origin: bottom; transform: scaleY(0); }
-.bs-stats { position: absolute; inset-inline-end: 0; top: 8%; display: grid; gap: 10px; background: color-mix(in srgb, var(--surface) 80%, transparent); backdrop-filter: blur(8px); border: 1px solid var(--line); border-radius: var(--r-md); padding: 14px 16px; min-width: 190px; }
+.bs-stats { position: absolute; inset-inline-end: 0; top: 8%; display: grid; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 14px 16px; min-width: 190px; }
 .bs-stats div { display: flex; justify-content: space-between; gap: 16px; font-size: 13px; color: var(--ink-muted); }
 .bs-stats b { font: 500 13px var(--mono); color: var(--ink); }
 .bs-note { position: absolute; bottom: 2%; inset-inline: 24px; text-align: center; }

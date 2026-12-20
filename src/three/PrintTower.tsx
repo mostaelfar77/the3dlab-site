@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import { Scene } from './Scene';
 import * as THREE from 'three';
 import { roundedPoly, BRAND } from './common';
-import { dpr, lowPower } from '../lib/device';
 import { useStore } from '../lib/store';
 
 import { TOWER_LAYERS } from './constants';
@@ -88,7 +88,6 @@ function Tower({ progress, color, draft }: { progress: { current: number }; colo
         <mesh position={[0, 0.12, 0]} rotation={[Math.PI, 0, 0]}><coneGeometry args={[0.07, 0.2, 18]} /><meshStandardMaterial color="#C9A227" metalness={0.8} roughness={0.25} wireframe={draft} /></mesh>
         <mesh position={[0, 0.36, 0]}><boxGeometry args={[0.34, 0.28, 0.34]} /><meshStandardMaterial color="#AEB6C6" metalness={0.7} roughness={0.35} wireframe={draft} /></mesh>
         <mesh position={[0, 0.7, -0.05]}><boxGeometry args={[0.62, 0.42, 0.52]} /><meshStandardMaterial color={BRAND.navy} roughness={0.6} wireframe={draft} /></mesh>
-        <pointLight position={[0, 0.05, 0]} intensity={1.6} distance={1.2} color={BRAND.orange} />
       </group>
     </group>
   );
@@ -97,12 +96,11 @@ function Tower({ progress, color, draft }: { progress: { current: number }; colo
 export default function PrintTower({ progress, color }: { progress: { current: number }; color: string }) {
   const { draft } = useStore();
   return (
-    <Canvas flat dpr={dpr()} camera={{ position: [4.8, 2.9, 5.8], fov: 30 }} gl={{ antialias: !lowPower(), alpha: true }}
-      onCreated={({ camera }) => camera.lookAt(0, -0.2, 0)}>
+    <Scene camera={{ position: [4.8, 2.9, 5.8], fov: 30 }} onCreated={({ camera }) => camera.lookAt(0, -0.2, 0)}>
       <ambientLight intensity={0.85} />
       <directionalLight position={[-4, 7, 3]} intensity={2.1} />
       <directionalLight position={[5, 2, -3]} intensity={0.6} color="#9fb4ff" />
       <Tower progress={progress} color={color} draft={draft} />
-    </Canvas>
+    </Scene>
   );
 }

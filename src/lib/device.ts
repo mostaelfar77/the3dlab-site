@@ -10,4 +10,4 @@ export const lowPower = () => {
   const nav = navigator as Navigator & { deviceMemory?: number; hardwareConcurrency?: number };
   return isPhone || (nav.deviceMemory !== undefined && nav.deviceMemory <= 4) || (nav.hardwareConcurrency || 8) <= 4;
 };
-export const dpr = () => Math.min(window.devicePixelRatio || 1, lowPower() ? 1.5 : 2);
+export const dpr = () => Math.min(window.devicePixelRatio || 1, lowPower() ? 1 : 1.5);

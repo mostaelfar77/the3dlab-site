@@ -49,9 +49,10 @@ export function Hero() {
             <span className="hero-dim hero-dim-x"><span className="hero-dimline" /><b className="ltr">64.0 mm</b></span>
             <span className="hero-dim hero-dim-y"><span className="hero-dimline" /><b className="ltr">64.0 mm</b></span>
           </div>
-          <Lazy3D className="hero-canvas" keep fallback={<div className="hero-fallback"><IsoCube size={320} mood={loaded ? 'idle' : 'sleep'} /></div>}>
+          <Lazy3D className="hero-canvas" fallback={<div className="hero-fallback"><IsoCube size={320} mood={loaded ? 'idle' : 'sleep'} /></div>}>
             <HeroCube awake={loaded} />
           </Lazy3D>
+          <span className="hero-shadow" aria-hidden="true" />
           <span className="hero-grab small hero-fade">{t.hero.grab}</span>
         </div>
       </div>

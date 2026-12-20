@@ -29,3 +29,5 @@ html[dir="rtl"] .kb-bubble { border-radius: 16px 16px 16px 4px; }
 .kb:hover .kb-hide, .kb-hide:focus-visible { opacity: 1; }
 @media (hover: none) { .kb-hide { opacity: .8; } }
 .kb-mini { position: fixed; inset-inline-end: 16px; bottom: 16px; z-index: 800; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-lift); }
+
+.kb-pupils { transform: translate(var(--lx, 0px), var(--ly, 0px)); transition: transform .12s linear; }

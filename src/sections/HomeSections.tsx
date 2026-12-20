@@ -24,8 +24,11 @@ export function Season() {
   const track = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (reducedMotion()) return;
-    const el = track.current!; let x = 0, v = 0, last = scrollY, raf = 0;
+    const el = track.current!; let x = 0, v = 0, last = scrollY, raf = 0, on = false;
+    const io = new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on && !raf) raf = requestAnimationFrame(loop); });
+    io.observe(el.parentElement!);
     const loop = () => {
+      if (!on) { raf = 0; return; }
       const d = scrollY - last; last = scrollY; v += (d * 0.25 - v) * 0.1;
       x -= (0.6 + Math.abs(v)) * (dir === 'rtl' ? -1 : 1);
       const w = el.scrollWidth / 2;
@@ -33,7 +36,7 @@ export function Season() {
       el.style.transform = `translate3d(${x}px,0,0) skewX(${Math.max(-8, Math.min(8, -v * 0.4))}deg)`;
       raf = requestAnimationFrame(loop);
     };
-    raf = requestAnimationFrame(loop); return () => cancelAnimationFrame(raf);
+    return () => { io.disconnect(); cancelAnimationFrame(raf); };
   }, [dir]);
   const item = (k: number) => (
     <span className="sm-item" key={k}><IsoCube size={22} curl={false} />{t.season}</span>
@@ -256,7 +259,7 @@ export function ExplodedSection() {
             <p className="lead">{t.exploded.lead}</p>
             <p className="small xp-note">{t.exploded.note}</p>
           </div>
-          <Lazy3D className="xp-stage" keep fallback={<div />}>
+          <Lazy3D className="xp-stage" fallback={<div />}>
             <Exploded progress={progress.current} labels={t.exploded.parts as unknown as { t: string; m: string; d: string }[]} />
           </Lazy3D>
         </div>

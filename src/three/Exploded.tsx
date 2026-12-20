@@ -1,9 +1,9 @@
 import { useMemo, useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { useFrame } from '@react-three/fiber';
+import { Scene } from './Scene';
 import { RoundedBox, Html } from '@react-three/drei';
 import * as THREE from 'three';
 import { BRAND, layerTexture } from './common';
-import { dpr } from '../lib/device';
 import { useStore } from '../lib/store';
 
 type Part = { key: string; y: number; lift: number; node: (draft: boolean) => React.ReactNode };
@@ -69,11 +69,11 @@ function Assembly({ progress, labels }: { progress: { current: number }; labels:
 
 export default function Exploded({ progress, labels }: { progress: { current: number }; labels: { t: string; m: string; d: string }[] }) {
   return (
-    <Canvas flat dpr={dpr()} camera={{ position: [6.4, 4.8, 7.6], fov: 32 }} gl={{ antialias: true, alpha: true }} onCreated={({ camera }) => camera.lookAt(1.3, 0.9, 0)}>
+    <Scene camera={{ position: [6.4, 4.8, 7.6], fov: 32 }} onCreated={({ camera }) => camera.lookAt(1.3, 0.9, 0)}>
       <ambientLight intensity={0.8} />
       <directionalLight position={[-4, 8, 5]} intensity={2.2} />
       <directionalLight position={[5, 1, -2]} intensity={0.6} color="#9fb4ff" />
       <Assembly progress={progress} labels={labels} />
-    </Canvas>
+    </Scene>
   );
 }

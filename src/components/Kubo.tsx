@@ -10,8 +10,8 @@ import { IsoCube } from './IsoCube';
 import './Kubo.css';
 
 const NAVY = '#101B3D';
-function Face({ mood, look }: { mood: Mood; look: [number, number] }) {
-  const [lx, ly] = look; const px = lx * 6, py = ly * 6;
+function Face({ mood }: { mood: Mood }) {
+  const px = 0, py = 0;
   return (
     <svg viewBox="0 0 100 100" className="kb-face" aria-hidden="true">
       {mood === 'sleep' && <path d="M18 52 q12 10 24 0 M58 52 q12 10 24 0" fill="none" stroke={NAVY} strokeWidth="6" strokeLinecap="round" />}
@@ -21,8 +21,8 @@ function Face({ mood, look }: { mood: Mood; look: [number, number] }) {
           {mood === 'wow' ? <><circle cx="30" cy="44" r="16" fill="#fff" /><circle cx="70" cy="44" r="16" fill="#fff" /></>
             : mood === 'focus' || mood === 'smug' ? <><rect x="17" y="38" width="26" height="24" rx="12" fill="#fff" /><rect x="57" y="38" width="26" height="24" rx="12" fill="#fff" /></>
             : <><rect x="17" y="24" width="26" height="42" rx="13" fill="#fff" />{mood !== 'wink' && <rect x="57" y="24" width="26" height="42" rx="13" fill="#fff" />}</>}
-          <circle cx={30 + px} cy={(mood === 'wow' ? 44 : mood === 'focus' || mood === 'smug' ? 50 : 45) + py * (mood === 'focus' || mood === 'smug' ? .3 : 1)} r={mood === 'wow' ? 7 : 9} fill={NAVY} />
-          {mood !== 'wink' && <circle cx={70 + px} cy={(mood === 'wow' ? 44 : mood === 'focus' || mood === 'smug' ? 50 : 45) + py * (mood === 'focus' || mood === 'smug' ? .3 : 1)} r={mood === 'wow' ? 7 : 9} fill={NAVY} />}
+          <g className="kb-pupils"><circle cx={30 + px} cy={(mood === 'wow' ? 44 : mood === 'focus' || mood === 'smug' ? 50 : 45) + py * (mood === 'focus' || mood === 'smug' ? .3 : 1)} r={mood === 'wow' ? 7 : 9} fill={NAVY} />
+          {mood !== 'wink' && <circle cx={70 + px} cy={(mood === 'wow' ? 44 : mood === 'focus' || mood === 'smug' ? 50 : 45) + py * (mood === 'focus' || mood === 'smug' ? .3 : 1)} r={mood === 'wow' ? 7 : 9} fill={NAVY} />}</g>
           {mood === 'wink' && <path d="M57 46 q13 -12 26 0" fill="none" stroke={NAVY} strokeWidth="6" strokeLinecap="round" />}
           {(mood === 'focus' || mood === 'smug') && <path d={mood === 'focus' ? 'M15 30 l28 6 M85 30 l-28 6' : 'M15 38 h28 M57 38 h28'} stroke={NAVY} strokeWidth="6" strokeLinecap="round" />}
           {mood === 'wow' && <ellipse cx="50" cy="80" rx="6" ry="8" fill={NAVY} />}
@@ -40,7 +40,6 @@ export function Kubo() {
   const root = useRef<HTMLDivElement>(null);
   const body = useRef<HTMLDivElement>(null);
   const [mood, setMood] = useState<Mood>('idle');
-  const [look, setLook] = useState<[number, number]>([0, 0]);
   const [bubble, setBubble] = useState<string | null>(null);
   const [visible, setVisible] = useState(false);
   const clicks = useRef(0);
@@ -85,15 +84,21 @@ export function Kubo() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }), []);
 
-  // Pupils follow the pointer
+  // Pupils follow the pointer: written straight to CSS variables once per frame, no React re-render.
   useEffect(() => {
-    const on = (e: PointerEvent) => {
-      const r = root.current?.getBoundingClientRect(); if (!r) return;
-      const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-      const d = Math.hypot(dx, dy) || 1;
-      setLook([Math.max(-1, Math.min(1, dx / d * Math.min(1, d / 200))), Math.max(-1, Math.min(1, dy / d * Math.min(1, d / 200)))]);
+    let raf = 0, px = 0, py = 0;
+    const on = (e: PointerEvent) => { px = e.clientX; py = e.clientY; if (!raf) raf = requestAnimationFrame(apply); };
+    const apply = () => {
+      raf = 0;
+      const el = root.current; if (!el) return;
+      const r = el.getBoundingClientRect();
+      const dx = px - (r.right - r.width * 0.3), dy = py - (r.bottom - r.height * 0.4);
+      const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 200);
+      el.style.setProperty('--lx', ((dx / d) * k * 6).toFixed(2) + 'px');
+      el.style.setProperty('--ly', ((dy / d) * k * 6).toFixed(2) + 'px');
     };
-    addEventListener('pointermove', on, { passive: true }); return () => removeEventListener('pointermove', on);
+    addEventListener('pointermove', on, { passive: true });
+    return () => { removeEventListener('pointermove', on); cancelAnimationFrame(raf); };
   }, []);
 
   // Falls asleep after 20 s of no input
@@ -190,7 +195,7 @@ export function Kubo() {
         <button className="kb-hit" onClick={onClick} aria-label="Kubo" data-cursor-label="Kubo">
           <div className="kb-stage" style={{ ['--s' as string]: isPhone ? '46px' : '62px' }}>
             <div className="kb-cube">
-              <div className="kb-f kb-front"><Face mood={mood} look={look} /></div>
+              <div className="kb-f kb-front"><Face mood={mood} /></div>
               <div className="kb-f kb-right" />
               <div className="kb-f kb-top"><svg viewBox="0 0 40 40" className="kb-curl" aria-hidden="true"><path d="M20 20 c 1 -9 13 -8 9 -15 c -2 -4 -7 -2 -5 2" fill="none" stroke="#FFD23F" strokeWidth="3" strokeLinecap="round" /></svg></div>
               <div className="kb-f kb-back" /><div className="kb-f kb-left" /><div className="kb-f kb-bottom" />

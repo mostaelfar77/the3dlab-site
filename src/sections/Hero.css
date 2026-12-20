@@ -33,3 +33,6 @@
   .hero-scroll { display: none; }
 }
 @media (max-width: 520px) { .hero-specs { font-size: 14px; gap: 8px 18px; } .hero-dim-y { display: none; } }
+.hero-shadow { position: absolute; left: 26%; right: 26%; bottom: 13%; height: 7%; border-radius: 50%; background: radial-gradient(closest-side, rgba(7,12,31,.45), transparent); pointer-events: none; }
+[data-theme="dark"] .hero-shadow { background: radial-gradient(closest-side, rgba(0,0,0,.75), transparent); }
+.hero-canvas { z-index: 1; }
