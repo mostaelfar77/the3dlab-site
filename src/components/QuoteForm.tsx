@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useStore } from '../lib/store';
-import { SITE, waLink } from '../config';
+import { SITE, waLink, openExternal } from '../config';
 import { sound } from '../lib/sound';
 import { kubo } from '../lib/kubo';
 import ClickSpark from '../vendor/reactbits/ClickSpark';
@@ -45,7 +45,7 @@ export function QuoteForm({ defaultType = 'student' }: { defaultType?: TypeKey }
     add(q.msg.notes, v('notes'));
     lines.push('', q.msg.end);
     const text = lines.join('\n');
-    window.open(waLink(text), '_blank', 'noopener');
+    openExternal(waLink(text));
     setSent(true); sound.play('done'); kubo.say(t.kubo.sent, 'wink', 3500);
     if (SITE.leadEmailEndpoint) {
       fetch(SITE.leadEmailEndpoint, {

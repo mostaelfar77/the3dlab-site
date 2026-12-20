@@ -18,3 +18,10 @@ export const SITE = {
 };
 
 export const waLink = (text: string) => `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
+
+// Opens WhatsApp through a real link click: allowed by popup blockers and sandboxed previews.
+export function openExternal(url: string) {
+  const a = document.createElement('a');
+  a.href = url; a.target = '_blank'; a.rel = 'noopener';
+  document.body.appendChild(a); a.click(); a.remove();
+}

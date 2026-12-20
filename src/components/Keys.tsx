@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useStore } from '../lib/store';
 import { useGo } from './Transition';
-import { waLink } from '../config';
+import { waLink, openExternal } from '../config';
 import { kubo } from '../lib/kubo';
 import { sound } from '../lib/sound';
 import './Keys.css';
@@ -29,7 +29,7 @@ export function Keys() {
       if (k === 't') toggleTheme();
       else if (k === 'l') toggleLang();
       else if (k === 'm') toggleMute();
-      else if (k === 'w') window.open(waLink(`${t.quote.msg.head} ${t.quote.msg.end}`), '_blank', 'noopener');
+      else if (k === 'w') openExternal(waLink(`${t.quote.msg.head} ${t.quote.msg.end}`));
       else if (k === 'g') gPressed.current = Date.now();
       else if (k === 'h' && Date.now() - gPressed.current < 1200) go('/');
     };

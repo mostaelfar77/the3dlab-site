@@ -1,6 +1,9 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter } from 'react-router-dom';
+import { BrowserRouter, MemoryRouter } from 'react-router-dom';
+
+// The Claude preview runs in a sandboxed frame, so it routes in memory; the real site uses the URL.
+const Router = import.meta.env.VITE_PREVIEW ? MemoryRouter : BrowserRouter;
 import '@fontsource-variable/geist';
 import '@fontsource-variable/geist-mono';
 import '@fontsource/ibm-plex-sans-arabic/400.css';
@@ -14,8 +17,8 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <BrowserRouter>
+    <Router>
       <App />
-    </BrowserRouter>
+    </Router>
   </StrictMode>,
 );
