@@ -82,8 +82,8 @@ function Tower({ progress, color, draft }: { progress: { current: number }; colo
         <boxGeometry args={[3.3, 0.1, 3.3]} />
         <meshStandardMaterial map={plate} roughness={0.85} metalness={0.1} wireframe={draft} />
       </mesh>
-      <instancedMesh ref={inst} args={[geo, mat, TOWER_LAYERS]} castShadow />
-      <mesh ref={hot} geometry={geo} material={hotMat} />
+      <instancedMesh ref={inst} args={[geo, mat, TOWER_LAYERS]} frustumCulled={false} />
+      <mesh ref={hot} geometry={geo} material={hotMat} frustumCulled={false} />
       <group ref={nozzle}>
         <mesh position={[0, 0.12, 0]} rotation={[Math.PI, 0, 0]}><coneGeometry args={[0.07, 0.2, 18]} /><meshStandardMaterial color="#C9A227" metalness={0.8} roughness={0.25} wireframe={draft} /></mesh>
         <mesh position={[0, 0.36, 0]}><boxGeometry args={[0.34, 0.28, 0.34]} /><meshStandardMaterial color="#AEB6C6" metalness={0.7} roughness={0.35} wireframe={draft} /></mesh>

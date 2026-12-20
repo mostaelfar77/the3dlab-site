@@ -48,7 +48,7 @@ function Gear({ colors, finish, draft }: { colors: string[]; finish: Finish; dra
   });
   return (
     <group ref={grp} rotation={[0.55, 0, 0.1]} onPointerDown={() => { squash.current = 1; if (finish.squish) sound.play('pop'); }}>
-      <instancedMesh ref={inst} args={[geo, mat, LAYERS]} />
+      <instancedMesh ref={inst} args={[geo, mat, LAYERS]} frustumCulled={false} />
     </group>
   );
 }
