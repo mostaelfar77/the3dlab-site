@@ -15,7 +15,7 @@ export const SITE = {
   // Google Apps Script web app (email/Code.gs) that sends the customer's branded
   // confirmation and the owner's copy from the3dlab.company@gmail.com.
   // Empty string = fall back to the FormSubmit copy below.
-  requestMailEndpoint: '',
+  requestMailEndpoint: 'https://script.google.com/macros/s/AKfycbzEvq3AMCUy8CTnu6lpqurtLSYniHJgY1-R7jvcswFcGEgEJKbX49PBJgzZl-X14S1S_A/exec',
   // Fallback: plain email copy to the owner via FormSubmit. Empty string = WhatsApp only.
   leadEmailEndpoint: 'https://formsubmit.co/ajax/the3dlab.company@gmail.com',
 };
