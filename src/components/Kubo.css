@@ -1,0 +1,33 @@
+.kb { position: fixed; inset-inline-end: clamp(14px, 2.4vw, 34px); bottom: clamp(16px, 3vh, 34px); z-index: 800; display: grid; justify-items: end; gap: 10px; pointer-events: none; }
+html[dir="rtl"] .kb { justify-items: start; }
+.kb > * { pointer-events: auto; }
+.kb:not(.is-on) { visibility: hidden; }
+.kb-body { position: relative; display: grid; justify-items: center; }
+.kb-hit { display: block; padding: 10px; border-radius: 16px; }
+.kb-stage { --s: 62px; width: calc(var(--s) * 1.45); height: calc(var(--s) * 1.5); display: grid; place-items: center; perspective: 900px; }
+.kb-cube { position: relative; width: var(--s); height: var(--s); transform-style: preserve-3d; transform: rotateX(-30deg) rotateY(-42deg); transition: transform .5s var(--ease-spring); }
+.kb-hit:hover .kb-cube { transform: rotateX(-24deg) rotateY(-30deg) scale(1.04); }
+.kb-f { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 6px; }
+.kb-front { background: #FF6A1A repeating-linear-gradient(to bottom, transparent 0 calc(var(--s) / 8 - 1px), #E85A0E calc(var(--s) / 8 - 1px) calc(var(--s) / 8)); transform: translateZ(calc(var(--s) / 2)); }
+.kb-right { background: #D2500C repeating-linear-gradient(to bottom, transparent 0 calc(var(--s) / 8 - 1px), #B04209 calc(var(--s) / 8 - 1px) calc(var(--s) / 8)); transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
+.kb-left { background: #D2500C; transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); }
+.kb-back { background: #D2500C; transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
+.kb-top { background: #FFD23F; transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); }
+.kb-bottom { background: #B04209; transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
+.kb-face { position: absolute; inset: 8%; width: 84%; height: 84%; }
+.kb-curl { position: absolute; left: 50%; top: 50%; width: 70%; height: 70%; transform: translate(-50%, -50%) rotateX(-90deg) translateZ(14px); transform-origin: 50% 50%; }
+.kb-shadow { width: 64%; height: 10px; margin-top: -8px; border-radius: 50%; background: radial-gradient(closest-side, rgba(7,12,31,.32), transparent); }
+[data-theme="dark"] .kb-shadow { background: radial-gradient(closest-side, rgba(0,0,0,.6), transparent); }
+.kb-bubble {
+  max-width: 220px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow-lift);
+  padding: 10px 14px; border-radius: 16px 16px 4px 16px; font-size: 14px; font-weight: 550; line-height: 1.35;
+  animation: kb-pop .35s var(--ease-spring) both;
+}
+html[dir="rtl"] .kb-bubble { border-radius: 16px 16px 16px 4px; }
+@keyframes kb-pop { from { opacity: 0; transform: translateY(8px) scale(.9); } to { opacity: 1; transform: none; } }
+.kb-hide { position: absolute; top: 0; inset-inline-end: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line-strong); font-size: 14px; line-height: 1; opacity: 0; transition: opacity .2s; }
+.kb:hover .kb-hide, .kb-hide:focus-visible { opacity: 1; }
+@media (hover: none) { .kb-hide { opacity: .8; } }
+.kb-mini { position: fixed; inset-inline-end: 16px; bottom: 16px; z-index: 800; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-lift); }
+
+.kb-pupils { transform: translate(var(--lx, 0px), var(--ly, 0px)); transition: transform .12s linear; }

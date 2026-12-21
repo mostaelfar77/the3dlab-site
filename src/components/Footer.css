@@ -1,12 +1,18 @@
-.ft { border-top: 1px solid var(--line); padding-top: 48px; margin-top: 24px; }
-.ft-grid { display: grid; grid-template-columns: 1.3fr 1fr 1.3fr; gap: 32px; }
+.ft { position: relative; padding: clamp(80px, 12vw, 180px) 0 28px; border-top: 1px solid var(--line); background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--surface-2) 55%, transparent)); }
+.ft-cta { display: grid; gap: 8px; margin-bottom: clamp(64px, 9vw, 120px); }
+.ft-t2 { color: var(--orange); }
+.ft-cta .lead { margin-top: 20px; }
+.ft-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.ft-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 40px; padding-top: 40px; border-top: 1px solid var(--line); }
 .ft-brand { display: flex; gap: 16px; align-items: center; }
-.ft-tag { font-weight: 700; font-size: 20px; letter-spacing: -.02em; }
-html[lang="ar"] .ft-tag { letter-spacing: 0; }
-.ft-links { display: grid; gap: 8px; align-content: start; font-weight: 600; }
-.ft-links a:hover, .ft-c:hover { color: var(--orange-ink); }
+.ft-tag { font-weight: 700; font-size: 22px; letter-spacing: -.02em; }
+.ft-links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; align-content: start; }
+.ft-links a { color: var(--ink-muted); font-weight: 500; transition: color var(--dur-micro); }
+.ft-links a:hover { color: var(--ink); }
 .ft-contact { display: grid; gap: 10px; align-content: start; }
-.ft-c { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; }
-.ft-c svg { width: 18px; height: 18px; flex: none; }
-.ft-base { padding-block: 28px 36px; margin-top: 32px; border-top: 1px solid var(--line); }
-@media (max-width: 760px) { .ft-grid { grid-template-columns: 1fr; gap: 24px; } }
+.ft-c { display: inline-flex; gap: 10px; align-items: center; font-weight: 600; }
+.ft-c svg { width: 20px; height: 20px; }
+.ft-c:hover { color: var(--orange-ink); }
+.ft-base { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; margin-top: 48px; }
+.ft-dim { flex: 1; min-width: 160px; }
+@media (max-width: 860px) { .ft-grid { grid-template-columns: 1fr; } }

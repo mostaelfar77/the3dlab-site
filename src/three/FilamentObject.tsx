@@ -5,6 +5,8 @@ import { PresentationControls } from '@react-three/drei';
 import * as THREE from 'three';
 import { gearShape, BRAND } from './common';
 import { isTouch } from '../lib/device';
+import { useStore } from '../lib/store';
+import { sound } from '../lib/sound';
 
 export type Finish = { roughness: number; clearcoat: number; transmission: number; squish: boolean };
 export const FINISH: Record<string, Finish> = {
@@ -46,14 +48,14 @@ function Gear({ colors, finish, draft }: { colors: string[]; finish: Finish; dra
     grp.current.scale.set(1 + s * 0.5, 1 - s, 1 + s * 0.5);
   });
   return (
-    <group ref={grp} rotation={[0.55, 0, 0.1]} onPointerDown={() => { squash.current = 1; }}>
+    <group ref={grp} rotation={[0.55, 0, 0.1]} onPointerDown={() => { squash.current = 1; if (finish.squish) sound.play('pop'); }}>
       <instancedMesh ref={inst} args={[geo, mat, LAYERS]} frustumCulled={false} />
     </group>
   );
 }
 
 export default function FilamentObject({ colors, material }: { colors: string[]; material: keyof typeof FINISH }) {
-  const draft = false;
+  const { draft } = useStore();
   return (
     <Scene camera={{ position: [0, 1.4, 4.4], fov: 32 }} onCreated={({ camera }) => camera.lookAt(0, 0, 0)}>
       <ambientLight intensity={0.7} />

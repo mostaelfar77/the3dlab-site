@@ -4,7 +4,3 @@ dist-preview
 .DS_Store
 *.log
 .vercel
-
-# Cloudflare local secrets and state
-.dev.vars
-.wrangler/

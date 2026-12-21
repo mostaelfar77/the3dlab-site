@@ -1,372 +1,533 @@
-// Site copy still shared by several pages (steps, FAQ, materials, quote form), English and Egyptian Arabic.
-// Store-layout copy lives in copy.ts. Voice: confident and technical (see the brand kit).
+// All site copy, English and Egyptian Arabic. Voice: confident and technical (see brand book).
 export const strings = {
   en: {
+    meta: { title: 'The3DLab | Precision, printed. 3D printing in New Cairo' },
+    nav: {
+      students: 'Students', individuals: 'Individuals', business: 'Business', collectors: 'Shop the lab',
+      work: 'Work', lab: 'The lab', quote: 'Get a price', home: 'Home', menu: 'Menu', close: 'Close',
+    },
     ui: {
-      skip: "Skip to content",
-      lang: "عربي",
-      langLabel: "التبديل للعربية",
-      theme: "Switch theme",
-      themeLight: "Light",
-      themeDark: "Dark",
-      sendFileWa: "Send your file on WhatsApp",
-      getPrice: "Get a price"
+      sendFile: 'Send your file', sendFileWa: 'Send your file on WhatsApp', getPrice: 'Get a price',
+      theme: 'Switch theme', themeLight: 'Light', themeDark: 'Dark', lang: 'عربي', langLabel: 'التبديل للعربية',
+      soundOn: 'Sound on', soundOff: 'Sound off', skip: 'Skip to content', scroll: 'Scroll',
+      online: 'On WhatsApp now', back: 'Back home', shortcuts: 'Press ? for shortcuts',
+      drag: 'Drag to spin', loading: 'Printing the page',
     },
-    season: "Project season: print slots fill fast. Send your file early, especially if your discussion is close.",
-    steps: {
-      title: "How ordering works.",
-      lead: "No account and no online checkout. You pay only after you approve the price.",
-      items: [
-        {
-          t: "Send your file",
-          d: "STL, 3MF, OBJ or STEP. No file? Send a model link from MakerWorld, Printables or Thingiverse."
-        },
-        {
-          t: "Get your quote",
-          d: "A price, the print time and a pickup date, before you pay anything."
-        },
-        {
-          t: "Confirm and pay",
-          d: "InstaPay, Vodafone Cash, bank transfer or cash."
-        },
-        {
-          t: "Collect your print",
-          d: "Pick it up in New Cairo, or ask for delivery. Every part is checked before it leaves."
-        }
-      ]
+    loader: { status: ['Heating the nozzle', 'Levelling the bed', 'Printing layer', 'Done'] },
+    hero: {
+      title: 'Precision, printed.',
+      lead: 'A 3D printing lab in New Cairo. Graduation projects, prototypes, gifts and parts, printed to ±0.1 mm in five materials and up to four colours.',
+      specs: ['256 mm build cube', '5 materials', 'Up to 4 colours', 'Ready in 2–3 days'],
+      grab: 'Grab the cube', tap: 'Tap the cube',
     },
-    faq: {
-      title: "Questions.",
-      items: [
-        {
-          q: "What file do you need?",
-          a: "STL or 3MF works best; STEP and OBJ are fine. Export at real size in millimetres. No file? Send a model link from MakerWorld, Printables or Thingiverse."
-        },
-        {
-          q: "What’s the biggest part you can print?",
-          a: "256 × 256 × 256 mm in one piece. Bigger models are split into parts that are printed separately and joined."
-        },
-        {
-          q: "How long does it take?",
-          a: "An average job is ready in 2–3 days. Your quote gives the exact pickup date, so you know before you pay."
-        },
-        {
-          q: "Can you design the model for me?",
-          a: "We don’t offer design. Bring a 3D file or a link to a model, and we’ll make sure it prints right."
-        },
-        {
-          q: "Which material should I pick?",
-          a: "PLA for models and display pieces, PETG for parts that work, TPU for anything flexible, ABS or ASA for heat and sun. Not sure? Tell us what the part does and we’ll pick."
-        },
-        {
-          q: "How is the price worked out?",
-          a: "From the material your part uses and the time it spends on the printer. Small simple parts are cheap; big or slow prints cost more. Students get student rates."
-        }
-      ]
-    },
-    filament: {
-      title: "Pick a filament.",
-      lead: "Five materials, almost any colour, up to four colours in one print. Tap a material and a colour to see the part change.",
-      colour: "Colour",
-      multi: "Multicolour (up to 4)",
-      props: {
-        stiff: "Stiffness",
-        heat: "Heat resistance",
-        flex: "Flexibility",
-        outdoor: "Outdoor / UV"
-      },
-      materials: {
-        PLA: {
-          name: "PLA",
-          d: "The everyday material. Crisp detail, wide colour range, easy on budget. Softens around 55°C: keep it out of hot cars.",
-          best: "Models, prototypes, gifts, architecture"
-        },
-        PETG: {
-          name: "PETG",
-          d: "Tougher and more heat-resistant than PLA, slightly flexible, food-container friendly. The engineering default.",
-          best: "Enclosures, brackets, functional parts"
-        },
-        TPU: {
-          name: "TPU",
-          d: "Rubber-like. Bends, squashes and springs back. Grips and absorbs shock.",
-          best: "Phone cases, seals, feet, grips"
-        },
-        ABS: {
-          name: "ABS",
-          d: "Tough and heat-resistant to around 100°C. Can be smoothed and sanded.",
-          best: "Car interior parts, housings"
-        },
-        ASA: {
-          name: "ASA",
-          d: "ABS that survives the sun: UV-stable for outdoor use.",
-          best: "Outdoor fittings, signage, car exteriors"
-        }
-      }
+    season: 'Project season: print slots fill fast. Send your file early, especially if your discussion is close.',
+    doors: {
+      title: 'Pick your door.',
+      lead: 'Four kinds of people send us files. Each door opens on the work that matters to you.',
+      students: { t: 'Students', d: 'Graduation, mechatronics and architecture projects, on deadline.' },
+      individuals: { t: 'Individuals', d: 'Gifts, personalised pieces, repairs and the part you can’t find.' },
+      business: { t: 'Business', d: 'Prototypes, branded items and small batches.' },
+      collectors: { t: 'Shop the lab', d: 'Kit Cards, Shelf Buddies, keychains, fan pieces and limited drops.' },
+      open: 'Open',
     },
     build: {
-      layer: "Layer",
-      height: "Height",
-      time: "Print time"
+      title: 'Watch it print.',
+      lead: 'Scroll. Every 3D print is thousands of thin layers, each one traced by a nozzle at 220°C and fused to the one below.',
+      steps: [
+        { t: '0.2 mm at a time.', d: 'Each layer is thinner than two sheets of paper. More layers, finer detail.' },
+        { t: 'Walls first, then fill.', d: 'The nozzle traces the outside wall, then fills the inside with a light honeycomb so the part is strong but not heavy.' },
+        { t: 'Every layer bonds.', d: 'Hot plastic welds onto the layer below. That bond is why material choice matters.' },
+        { t: 'Done. Next.', d: 'The plate cools, the part pops off, and we check it before it leaves.' },
+      ],
+      layer: 'Layer', height: 'Height', time: 'Print time', grams: 'Filament',
+      note: 'A demo print. Your part’s numbers come with your quote.',
     },
+    filament: {
+      title: 'Pick a filament.',
+      lead: 'Five materials, almost any colour, up to four colours in one print. Tap a material and a colour to see the part change.',
+      colour: 'Colour', multi: 'Multicolour (up to 4)',
+      props: { stiff: 'Stiffness', heat: 'Heat resistance', flex: 'Flexibility', outdoor: 'Outdoor / UV' },
+      materials: {
+        PLA: { name: 'PLA', d: 'The everyday material. Crisp detail, wide colour range, easy on budget. Softens around 55°C: keep it out of hot cars.', best: 'Models, prototypes, gifts, architecture' },
+        PETG: { name: 'PETG', d: 'Tougher and more heat-resistant than PLA, slightly flexible, food-container friendly. The engineering default.', best: 'Enclosures, brackets, functional parts' },
+        TPU: { name: 'TPU', d: 'Rubber-like. Bends, squashes and springs back. Grips and absorbs shock.', best: 'Phone cases, seals, feet, grips' },
+        ABS: { name: 'ABS', d: 'Tough and heat-resistant to around 100°C. Can be smoothed and sanded.', best: 'Car interior parts, housings' },
+        ASA: { name: 'ASA', d: 'ABS that survives the sun: UV-stable for outdoor use.', best: 'Outdoor fittings, signage, car exteriors' },
+      },
+    },
+    steps: {
+      title: 'How ordering works.',
+      lead: 'Everything happens on WhatsApp. No account, no checkout, no surprises.',
+      items: [
+        { t: 'Send your file', d: 'STL, 3MF, OBJ or STEP. No file? Send a model link from MakerWorld, Printables or Thingiverse.' },
+        { t: 'Get your quote', d: 'A price, the print time and a pickup date, before you pay anything.' },
+        { t: 'Confirm and pay', d: 'InstaPay, Vodafone Cash, bank transfer or cash.' },
+        { t: 'Collect your print', d: 'Pick it up in New Cairo, or ask for delivery. Every part is checked before it leaves.' },
+      ],
+    },
+    exploded: {
+      title: 'Anatomy of a project.',
+      lead: 'A typical mechatronics enclosure, taken apart. Each piece is a different material for a different job.',
+      parts: [
+        { t: 'Lid with vents', m: 'PETG', d: '2.4 mm walls, slots for airflow' },
+        { t: 'Button cap', m: 'TPU', d: 'Soft-touch, presses the switch below' },
+        { t: 'Sensor bracket', m: 'PETG', d: 'Holds an ultrasonic sensor at 15°' },
+        { t: 'Your PCB', m: '—', d: 'Sits on 4 printed stand-offs' },
+        { t: 'Base', m: 'PLA', d: 'Brand colour, M3 screw bosses' },
+      ],
+      note: 'An example design to show how parts are planned, not a customer job.',
+    },
+    playground: {
+      title: 'The build plate.',
+      lead: 'Our printer’s plate is 256 × 256 mm. This one is yours. Drop parts, throw them, stack them.',
+      add: { cube: 'Cube', gear: 'Gear', nut: 'Hex nut', tag: 'Key tag', kubo: 'Kubo' },
+      clear: 'Clear the plate', tilt: 'Tilt to play', hint: 'Drag, throw, stack.',
+    },
+    faq: {
+      title: 'Questions.',
+      items: [
+        { q: 'What file do you need?', a: 'STL or 3MF works best; STEP and OBJ are fine. Export at real size in millimetres. No file? Send a model link from MakerWorld, Printables or Thingiverse.' },
+        { q: 'What’s the biggest part you can print?', a: '256 × 256 × 256 mm in one piece. Bigger models are split into parts that are printed separately and joined.' },
+        { q: 'How long does it take?', a: 'An average job is ready in 2–3 days. Your quote gives the exact pickup date, so you know before you pay.' },
+        { q: 'Can you design the model for me?', a: 'We don’t offer design. Bring a 3D file or a link to a model, and we’ll make sure it prints right.' },
+        { q: 'Which material should I pick?', a: 'PLA for models and display pieces, PETG for parts that work, TPU for anything flexible, ABS or ASA for heat and sun. Not sure? Tell us what the part does and we’ll pick.' },
+        { q: 'How is the price worked out?', a: 'From the material your part uses and the time it spends on the printer. Small simple parts are cheap; big or slow prints cost more. Students get student rates.' },
+      ],
+    },
+    cta: { title: 'File ready?', title2: 'Send it now.', lead: 'Get a price, a print time and a pickup date on WhatsApp.' },
     footer: {
-      tagline: "Precision, printed.",
-      managed: "Managed by Kubo, a cube with opinions.",
-      pickup: "Pickup in New Cairo · delivery on request",
-      rights: "© 2026 The3DLab"
+      tagline: 'Precision, printed.', managed: 'Managed by Kubo, a cube with opinions.',
+      pickup: 'Pickup in New Cairo · delivery on request', rights: '© 2026 The3DLab',
     },
     quote: {
-      name: "Your name",
-      namePh: "So we know who we’re talking to",
-      email: "Your email",
-      emailPh: "Your confirmation goes here",
-      emailBad: "Add a valid email so we can confirm your request.",
-      type: "What are you printing?",
-      types: {
-        student: "University project",
-        personal: "Gift or personal piece",
-        part: "Replacement or custom part",
-        business: "Business order",
-        kit: "A piece from the shop"
-      },
-      material: "Material",
-      materialHelp: "Help me choose",
-      colours: "Colour(s)",
-      coloursPh: "e.g. black, or white + orange",
-      size: "Roughly how big?",
-      sizes: {
-        s: "Palm-sized",
-        m: "Up to 15 cm",
-        l: "Up to 25 cm",
-        xl: "Bigger (split into parts)"
-      },
-      qty: "Quantity",
-      date: "Needed by",
-      file: "Do you have the 3D file?",
-      files: {
-        yes: "Yes (STL, 3MF, OBJ, STEP)",
-        link: "A model link",
-        no: "Not yet"
-      },
-      link: "Model link",
-      linkPh: "Paste a MakerWorld, Printables or Thingiverse link",
-      linkOk: "link detected",
-      linkBad: "That doesn’t look like a model link. Paste the full address.",
-      uni: "University (for student rates)",
-      uniPh: "e.g. GIU, AUC, Ain Shams",
-      notes: "Anything else?",
-      notesPh: "What the part does, tolerances, deadline details",
-      license: "We check the model’s licence before printing. Some models on MakerWorld, Printables and Thingiverse are for personal use only.",
-      msg: {
-        head: "Hi The3DLab, I’d like a price.",
-        name: "Name",
-        type: "Project",
-        material: "Material",
-        colours: "Colours",
-        size: "Size",
-        qty: "Quantity",
-        date: "Needed by",
-        file: "3D file",
-        link: "Model link",
-        uni: "University",
-        notes: "Notes",
-        end: "I’ll attach my file here."
-      }
+      title: 'Get a price.',
+      lead: 'Fill this in and it opens WhatsApp with everything written for you. Attach your file there.',
+      name: 'Your name', namePh: 'So we know who we’re talking to',
+      email: 'Your email', emailPh: 'Your confirmation goes here', emailBad: 'Add a valid email so we can confirm your request.',
+      type: 'What are you printing?',
+      types: { student: 'University project', personal: 'Gift or personal piece', part: 'Replacement or custom part', business: 'Business order', kit: 'A piece from the shop' },
+      material: 'Material', materialHelp: 'Help me choose',
+      colours: 'Colour(s)', coloursPh: 'e.g. black, or white + orange',
+      size: 'Roughly how big?', sizes: { s: 'Palm-sized', m: 'Up to 15 cm', l: 'Up to 25 cm', xl: 'Bigger (split into parts)' },
+      qty: 'Quantity', date: 'Needed by', file: 'Do you have the 3D file?',
+      files: { yes: 'Yes (STL, 3MF, OBJ, STEP)', link: 'A model link', no: 'Not yet' },
+      link: 'Model link', linkPh: 'Paste a MakerWorld, Printables or Thingiverse link',
+      linkOk: 'link detected', linkBad: 'That doesn’t look like a model link. Paste the full address.',
+      uni: 'University (for student rates)', uniPh: 'e.g. GIU, AUC, Ain Shams',
+      notes: 'Anything else?', notesPh: 'What the part does, tolerances, deadline details',
+      send: 'Send on WhatsApp', sending: 'Opening WhatsApp…',
+      sent: 'WhatsApp is open with your message. Press send there, then attach your file. Your confirmation email is on its way.',
+      note: 'You’ll get a confirmation email. Nothing goes to WhatsApp until you press send there.',
+      license: 'We check the model’s licence before printing. Some models on MakerWorld, Printables and Thingiverse are for personal use only.',
+      msg: { head: 'Hi The3DLab, I’d like a price.', name: 'Name', type: 'Project', material: 'Material', colours: 'Colours', size: 'Size', qty: 'Quantity', date: 'Needed by', file: '3D file', link: 'Model link', uni: 'University', notes: 'Notes', end: 'I’ll attach my file here.' },
     },
     pages: {
       students: {
-        deadlineTitle: "Work back from your discussion.",
-        deadlineLead: "Pick your discussion date. We’ll show when to send your file so you have time to test and fix.",
-        discussion: "Discussion date",
-        sendBy: "Send your file by",
-        ideal: "Ideal",
-        latest: "Latest",
-        deadlineNote: "Based on our average 2–3 day turnaround, plus time for you to test the part. During project season, earlier is safer."
-      }
-    }
+        title: 'Your graduation project, printed.',
+        lead: 'Mechatronics enclosures, robot chassis, gears, architecture models and product mock-ups, printed on deadline, at student rates.',
+        jobsTitle: 'What students print with us',
+        jobs: [
+          { t: 'Mechatronics & robotics', d: 'Enclosures, chassis, sensor mounts and gearboxes that fit the components you already bought.' },
+          { t: 'Architecture models', d: 'Buildings, terrain and details at scale, printed in parts and assembled.' },
+          { t: 'Product design', d: 'Form studies and presentation models you can hand to the jury.' },
+          { t: 'Lab & research parts', d: 'Jigs, holders, adapters and test rigs for experiments.' },
+        ],
+        deadlineTitle: 'Work back from your discussion.',
+        deadlineLead: 'Pick your discussion date. We’ll show when to send your file so you have time to test and fix.',
+        discussion: 'Discussion date', sendBy: 'Send your file by', ideal: 'Ideal', latest: 'Latest',
+        deadlineNote: 'Based on our average 2–3 day turnaround, plus time for you to test the part. During project season, earlier is safer.',
+        tipsTitle: 'Four things that save your project.',
+        tips: [
+          { t: 'Model in millimetres.', d: 'Most failed files are 10× or 1000× the wrong size.' },
+          { t: 'Add 0.2–0.4 mm clearance.', d: 'Parts that slot together need a gap, or they won’t fit.' },
+          { t: 'Walls at least 1.2 mm.', d: 'Thinner walls print weak or not at all.' },
+          { t: 'Print one test piece.', d: 'For anything that must fit a motor or a PCB, test a small section first.' },
+        ],
+      },
+      individuals: {
+        title: 'The thing you couldn’t buy.',
+        lead: 'Gifts with a name on them, the clip that broke, the stand your desk needs. If there’s a model for it, we print it.',
+        jobsTitle: 'Popular with individuals',
+        jobs: [
+          { t: 'Personalised gifts', d: 'Names, dates and faces on keychains, lamps and figures.' },
+          { t: 'Repairs & replacements', d: 'The broken clip, knob, hinge or cover, printed in a material that lasts.' },
+          { t: 'Desk & home', d: 'Stands, organisers, Shelf Buddies and decor.' },
+          { t: 'Fan pieces', d: 'Figures and display pieces for your shelf.' },
+        ],
+        handyTitle: 'No file? Find a model in two minutes.',
+        handy: [
+          { t: 'Open MakerWorld', d: 'In the Bambu Handy app or at makerworld.com. Printables and Thingiverse work too.' },
+          { t: 'Find a model', d: 'Search for what you want: "headphone stand", "phone holder", a car, a name tag.' },
+          { t: 'Copy the link', d: 'Tap Share, then Copy link.' },
+          { t: 'Paste it in the quote form', d: 'We check that it prints well and that its licence allows it, then send your price.' },
+        ],
+      },
+      business: {
+        title: 'Prototypes and batches, without the minimums.',
+        lead: 'Test a design before tooling, print branded items for an event, or run a small batch of parts. Same lab, same precision, invoiced.',
+        jobsTitle: 'What businesses print',
+        jobs: [
+          { t: 'Prototypes', d: 'Fit-and-form models to test with real hands before you commit to production.' },
+          { t: 'Branded items', d: 'Logo keychains, display stands and desk pieces in your brand colours.' },
+          { t: 'Small batches', d: 'Tens of identical parts, each checked against the first.' },
+          { t: 'Jigs & fixtures', d: 'Custom holders and guides for your workshop or production line.' },
+        ],
+        whyTitle: 'Why a small lab works for this',
+        why: [
+          { t: 'Direct line', d: 'You talk to the person running the printer.' },
+          { t: 'Fast iterations', d: 'Change the file, get the next version in days, not weeks.' },
+          { t: 'Four colours', d: 'Your logo in its real colours, in one print.' },
+        ],
+      },
+      collectors: {
+        title: 'Shop the lab.',
+        lead: 'Ready-made pieces from our own collections, printed to order in New Cairo. Order on WhatsApp; most pieces are ready in 2–3 days.',
+        lines: [
+          { k: 'kit', t: 'Kit Cards', d: 'Our signature line: cars that come flat on a printed card, like a model kit. Snap the parts off, click them together, display it.', s: 'Coming soon', wa: 'Hi The3DLab, I’m interested in Kit Cards.' },
+          { k: 'buddy', t: 'Shelf Buddies', d: 'Little desk and shelf companions with personality. Pick the character and the colours.', s: 'Order now', wa: 'Hi The3DLab, I’d like to order a Shelf Buddy.' },
+          { k: 'key', t: 'Football keychains', d: 'Keychains that double as a phone stand, in your team’s colours. Add a name or a number.', s: 'Order now', wa: 'Hi The3DLab, I’d like a football keychain.' },
+          { k: 'fan', t: 'Fan figures & decor', d: 'Desk and shelf pieces for the things you love: figures, stands, signs and display pieces.', s: 'Order now', wa: 'Hi The3DLab, I’d like a fan piece.' },
+          { k: 'drop', t: 'Limited drops', d: 'Small numbered runs of new designs, announced first on Instagram. When they’re gone, they’re gone.', s: 'On Instagram', wa: 'Hi The3DLab, tell me about the next drop.' },
+          { k: 'any', t: 'Anything else', d: 'Saw something online? Send the link from MakerWorld, Printables or Thingiverse and we’ll print it for you.', s: 'Send a link', wa: 'Hi The3DLab, I found a model I’d like printed: ' },
+        ],
+        order: 'Order on WhatsApp', follow: 'Follow on Instagram', link: 'Send a link',
+        kitTitle: 'Kit Cards: snap, click, display.',
+        how: [
+          { t: 'Snap', d: 'Every part comes on one printed frame.' },
+          { t: 'Click', d: 'No glue, no tools. Parts press-fit together.' },
+          { t: 'Display', d: 'A finished car for your desk or shelf.' },
+        ],
+        soon: 'The first Kit Cards collection is in the works.',
+        waitlist: 'Join the Kit Cards waitlist',
+        waMsg: 'Hi The3DLab, add me to the Kit Cards waitlist.',
+        custom: 'Every piece can be personalised: colours, names, numbers. Just say so in your message.',
+      },
+      work: {
+        title: 'What we print.',
+        lead: 'Examples of the kinds of parts that come through the lab. Real job photos are coming soon; these are the categories we print most.',
+        filters: { all: 'All', student: 'Students', personal: 'Individuals', business: 'Business' },
+      },
+      lab: {
+        title: 'The lab.',
+        lead: 'One printer, run carefully. Here is exactly what it can do.',
+        machine: 'The machine', machineName: 'Elegoo Centauri Carbon 2 with Canvas',
+        specs: [
+          ['Build volume', '256 × 256 × 256 mm'], ['Colours in one print', 'Up to 4 (Canvas)'],
+          ['Printing accuracy (rated)', '±0.1 mm'], ['Layer height', '0.1–0.4 mm'],
+          ['Nozzle', 'Hardened steel, up to 350°C'], ['Bed', 'Heated to 110°C'],
+          ['Frame', 'CoreXY, fully enclosed'], ['Monitoring', 'Built-in camera, every print recorded'],
+        ],
+        materialsTitle: 'Materials',
+        coloursTitle: 'Colours',
+        coloursLead: 'Almost any colour you can name, including silk, matte, glow-in-the-dark and transparent finishes, on request.',
+        processTitle: 'Every print, checked.',
+        process: [
+          { t: 'File check', d: 'Size, wall thickness and printability, before we quote.' },
+          { t: 'Slicing', d: 'Layer height, walls, infill and supports set for what the part does.' },
+          { t: 'Print', d: 'Monitored on camera from start to finish.' },
+          { t: 'Inspection', d: 'Measured, cleaned and checked before it leaves.' },
+        ],
+        secret: 'There’s a bin of failed prints hidden somewhere on this site. Kubo knows where.',
+      },
+      reject: {
+        title: 'The reject bin.',
+        lead: 'Every lab has one. These are the prints that failed, and what they taught us. You found it, so Kubo trusts you now.',
+        items: [
+          { t: 'The spaghetti monster', d: 'A support let go at layer 40. The nozzle kept printing into thin air. Lesson: check first-layer adhesion twice.' },
+          { t: 'The 1000× keychain', d: 'A file exported in metres, not millimetres. It would have been 4 km wide. Lesson: always check the size.' },
+          { t: 'The leaning tower', d: 'A tall, thin part with no brim. It wobbled and shifted. Lesson: tall parts get a brim.' },
+          { t: 'Stringing city', d: 'Wet filament left hairs everywhere. Lesson: dry your spools. (Kubo kept one hair.)' },
+        ],
+      },
+      notFound: { title: 'Layer not found.', lead: 'This page never finished printing. Kubo checked everywhere.' },
+    },
+    kubo: {
+      hello: 'Hi. I’m Kubo. Long story.',
+      hi: ['Hi.', 'Still here.', 'Scroll on.'],
+      build: 'Scroll slower. I like this part.',
+      filament: 'I’m PLA, by the way.',
+      exploded: 'Whoa. Put it back.',
+      playground: 'Throw me. I dare you.',
+      steps: 'Four steps. Easy.',
+      cta: 'That’s where the magic starts.',
+      faq: 'Ask me anything. In millimetres.',
+      sleep: 'Printing a nap…',
+      click: ['Hey.', 'That tickles.', 'I’m a cube, not a button.', 'Stop.', 'Seriously.', 'OK, OK…'],
+      dizzy: 'Dizzy. Follow me.',
+      named: 'You said my name!',
+      sent: 'Sent. I’ll keep the printer warm.',
+      hide: 'Hide Kubo', show: 'Bring Kubo back',
+    },
+    shortcuts: {
+      title: 'Keyboard shortcuts',
+      items: [['T', 'Switch theme'], ['L', 'Switch language'], ['M', 'Mute or unmute'], ['W', 'Open WhatsApp'], ['G then H', 'Go home'], ['?', 'Show this sheet'], ['Esc', 'Close']],
+      secret: 'Some keys aren’t on this list.',
+    },
   },
   ar: {
+    meta: { title: 'The3DLab | الدقة، مطبوعة. طباعة ثلاثية الأبعاد في القاهرة الجديدة' },
+    nav: {
+      students: 'الطلبة', individuals: 'الأفراد', business: 'الشركات', collectors: 'محل المعمل',
+      work: 'شغلنا', lab: 'المعمل', quote: 'اعرف السعر', home: 'الرئيسية', menu: 'القائمة', close: 'إغلاق',
+    },
     ui: {
-      skip: "انتقل للمحتوى",
-      lang: "EN",
-      langLabel: "Switch to English",
-      theme: "تغيير الوضع",
-      themeLight: "فاتح",
-      themeDark: "غامق",
-      sendFileWa: "ابعت ملفك على واتساب",
-      getPrice: "اعرف السعر"
+      sendFile: 'ابعت ملفك', sendFileWa: 'ابعت ملفك على واتساب', getPrice: 'اعرف السعر',
+      theme: 'تغيير الوضع', themeLight: 'فاتح', themeDark: 'غامق', lang: 'EN', langLabel: 'Switch to English',
+      soundOn: 'الصوت شغال', soundOff: 'الصوت مقفول', skip: 'انتقل للمحتوى', scroll: 'انزل',
+      online: 'على واتساب دلوقتي', back: 'ارجع للرئيسية', shortcuts: 'دوس ? للاختصارات',
+      drag: 'اسحب عشان تلفه', loading: 'بنطبع الصفحة',
     },
-    season: "موسم المشاريع: مواعيد الطباعة بتتحجز بسرعة. ابعت ملفك بدري، خصوصًا لو المناقشة قرّبت.",
-    steps: {
-      title: "الطلب بيمشي إزاي.",
-      lead: "من غير حساب ومن غير دفع أونلاين. بتدفع بس بعد ما توافق على السعر.",
-      items: [
-        {
-          t: "ابعت ملفك",
-          d: "STL أو 3MF أو OBJ أو STEP. معندكش ملف؟ ابعت لينك موديل من MakerWorld أو Printables أو Thingiverse."
-        },
-        {
-          t: "خد عرض السعر",
-          d: "السعر ووقت الطباعة وميعاد الاستلام، قبل ما تدفع أي حاجة."
-        },
-        {
-          t: "أكّد وادفع",
-          d: "إنستاباي، فودافون كاش، تحويل بنكي أو كاش."
-        },
-        {
-          t: "استلم طباعتك",
-          d: "استلم من القاهرة الجديدة أو اطلب توصيل. كل قطعة بتتراجع قبل ما تخرج."
-        }
-      ]
+    loader: { status: ['بنسخّن الفوهة', 'بنظبط السطح', 'بنطبع طبقة', 'خلصت'] },
+    hero: {
+      title: 'الدقة، مطبوعة.',
+      lead: 'معمل طباعة ثلاثية الأبعاد في القاهرة الجديدة. مشاريع تخرج، نماذج أولية، هدايا وقطع غيار، بدقة ±٠٫١ ملّي، بخمس خامات ولحد أربع ألوان.',
+      specs: ['مكعب طباعة ٢٥٦ ملّي', '٥ خامات', 'لحد ٤ ألوان', 'جاهزة في ٢–٣ أيام'],
+      grab: 'امسك المكعب', tap: 'دوس على المكعب',
     },
-    faq: {
-      title: "أسئلة.",
-      items: [
-        {
-          q: "محتاجين ملف نوعه إيه؟",
-          a: "STL أو 3MF الأفضل، وSTEP وOBJ ينفعوا. صدّر الملف بالمقاس الحقيقي بالملّي. معندكش ملف؟ ابعت لينك موديل من MakerWorld أو Printables أو Thingiverse."
-        },
-        {
-          q: "أكبر قطعة تقدروا تطبعوها قد إيه؟",
-          a: "٢٥٦ × ٢٥٦ × ٢٥٦ ملّي في قطعة واحدة. الموديلات الأكبر بتتقسم أجزاء تتطبع لوحدها وتتجمع."
-        },
-        {
-          q: "بتاخد وقت قد إيه؟",
-          a: "الشغلانة المتوسطة بتخلص في ٢–٣ أيام. عرض السعر فيه ميعاد الاستلام بالظبط، فبتعرف قبل ما تدفع."
-        },
-        {
-          q: "ممكن تصمموا الموديل؟",
-          a: "إحنا مش بنقدم تصميم. هات ملف 3D أو لينك موديل، وإحنا نضمن إنه يتطبع صح."
-        },
-        {
-          q: "أختار أنهي خامة؟",
-          a: "PLA للماكيتات وقطع العرض، PETG للقطع اللي هتشتغل، TPU لأي حاجة مرنة، ABS أو ASA للحرارة والشمس. مش متأكد؟ قولنا القطعة هتعمل إيه وإحنا نختار."
-        },
-        {
-          q: "السعر بيتحسب إزاي؟",
-          a: "من الخامة اللي القطعة بتاخدها والوقت اللي بتقضيه على الطابعة. القطع الصغيرة البسيطة رخيصة، والكبيرة أو البطيئة أغلى. الطلبة ليهم أسعار خاصة."
-        }
-      ]
-    },
-    filament: {
-      title: "اختار الخامة.",
-      lead: "خمس خامات، تقريبًا أي لون، ولحد أربع ألوان في نفس القطعة. دوس على خامة ولون وشوف القطعة بتتغير.",
-      colour: "اللون",
-      multi: "ألوان متعددة (لحد ٤)",
-      props: {
-        stiff: "الصلابة",
-        heat: "تحمّل الحرارة",
-        flex: "المرونة",
-        outdoor: "برّه / الشمس"
-      },
-      materials: {
-        PLA: {
-          name: "PLA",
-          d: "الخامة اليومية. تفاصيل حادة، ألوان كتير، وسعرها حلو. بتلين عند ٥٥ درجة تقريبًا: بلاش تسيبها في عربية في الشمس.",
-          best: "ماكيتات، نماذج، هدايا، عمارة"
-        },
-        PETG: {
-          name: "PETG",
-          d: "أقوى من الـ PLA وبتستحمل حرارة أكتر، فيها مرونة بسيطة. الاختيار الهندسي الأساسي.",
-          best: "علب، حوامل، قطع شغالة"
-        },
-        TPU: {
-          name: "TPU",
-          d: "زي الكاوتش. بتتني وتتضغط وترجع. بتمسك كويس وبتمتص الصدمات.",
-          best: "جرابات، جوانات، رجول، مقابض"
-        },
-        ABS: {
-          name: "ABS",
-          d: "قوية وبتستحمل حرارة لحد ١٠٠ درجة تقريبًا. ينفع تتصنفر وتتنعّم.",
-          best: "قطع جوه العربية، علب"
-        },
-        ASA: {
-          name: "ASA",
-          d: "زي الـ ABS بس بتستحمل الشمس: ثابتة قدام الأشعة فوق البنفسجية.",
-          best: "قطع برّه البيت، لافتات، برّه العربية"
-        }
-      }
+    season: 'موسم المشاريع: مواعيد الطباعة بتتحجز بسرعة. ابعت ملفك بدري، خصوصًا لو المناقشة قرّبت.',
+    doors: {
+      title: 'اختار بابك.',
+      lead: 'أربع أنواع ناس بيبعتولنا ملفات. كل باب بيفتح على الشغل اللي يهمك.',
+      students: { t: 'الطلبة', d: 'مشاريع تخرج، ميكاترونكس وعمارة، في ميعادها.' },
+      individuals: { t: 'الأفراد', d: 'هدايا، قطع بإسمك، تصليحات، والقطعة اللي مش لاقيها.' },
+      business: { t: 'الشركات', d: 'نماذج أولية، منتجات بالبراند، وكميات صغيرة.' },
+      collectors: { t: 'محل المعمل', d: 'كيت كاردز، Shelf Buddies، ميداليات، قطع للفانز ودروبس محدودة.' },
+      open: 'افتح',
     },
     build: {
-      layer: "الطبقة",
-      height: "الارتفاع",
-      time: "وقت الطباعة"
+      title: 'اتفرج وهي بتتطبع.',
+      lead: 'انزل. كل قطعة مطبوعة هي آلاف الطبقات الرفيعة، كل واحدة بترسمها فوهة حرارتها ٢٢٠ درجة وبتلزق في اللي تحتها.',
+      steps: [
+        { t: '٠٫٢ ملّي كل مرة.', d: 'كل طبقة أرفع من ورقتين فوق بعض. طبقات أكتر، تفاصيل أدق.' },
+        { t: 'الحيطان الأول، وبعدين الحشو.', d: 'الفوهة بترسم الحيطة الخارجية، وبعدين تملا الجوه بشبكة خفيفة، فالقطعة تبقى قوية ومش تقيلة.' },
+        { t: 'كل طبقة بتلحم.', d: 'البلاستيك السخن بيلحم في الطبقة اللي تحته. علشان كده اختيار الخامة مهم.' },
+        { t: 'خلصت. اللي بعدها.', d: 'السطح بيبرد، القطعة بتطلع، وبنراجعها قبل ما تخرج.' },
+      ],
+      layer: 'الطبقة', height: 'الارتفاع', time: 'وقت الطباعة', grams: 'الخامة',
+      note: 'طباعة تجريبية. أرقام قطعتك بتيجي مع عرض السعر.',
     },
+    filament: {
+      title: 'اختار الخامة.',
+      lead: 'خمس خامات، تقريبًا أي لون، ولحد أربع ألوان في نفس القطعة. دوس على خامة ولون وشوف القطعة بتتغير.',
+      colour: 'اللون', multi: 'ألوان متعددة (لحد ٤)',
+      props: { stiff: 'الصلابة', heat: 'تحمّل الحرارة', flex: 'المرونة', outdoor: 'برّه / الشمس' },
+      materials: {
+        PLA: { name: 'PLA', d: 'الخامة اليومية. تفاصيل حادة، ألوان كتير، وسعرها حلو. بتلين عند ٥٥ درجة تقريبًا: بلاش تسيبها في عربية في الشمس.', best: 'ماكيتات، نماذج، هدايا، عمارة' },
+        PETG: { name: 'PETG', d: 'أقوى من الـ PLA وبتستحمل حرارة أكتر، فيها مرونة بسيطة. الاختيار الهندسي الأساسي.', best: 'علب، حوامل، قطع شغالة' },
+        TPU: { name: 'TPU', d: 'زي الكاوتش. بتتني وتتضغط وترجع. بتمسك كويس وبتمتص الصدمات.', best: 'جرابات، جوانات، رجول، مقابض' },
+        ABS: { name: 'ABS', d: 'قوية وبتستحمل حرارة لحد ١٠٠ درجة تقريبًا. ينفع تتصنفر وتتنعّم.', best: 'قطع جوه العربية، علب' },
+        ASA: { name: 'ASA', d: 'زي الـ ABS بس بتستحمل الشمس: ثابتة قدام الأشعة فوق البنفسجية.', best: 'قطع برّه البيت، لافتات، برّه العربية' },
+      },
+    },
+    steps: {
+      title: 'الطلب بيمشي إزاي.',
+      lead: 'كل حاجة على واتساب. من غير حساب، من غير دفع أونلاين، ومن غير مفاجآت.',
+      items: [
+        { t: 'ابعت ملفك', d: 'STL أو 3MF أو OBJ أو STEP. معندكش ملف؟ ابعت لينك موديل من MakerWorld أو Printables أو Thingiverse.' },
+        { t: 'خد عرض السعر', d: 'السعر ووقت الطباعة وميعاد الاستلام، قبل ما تدفع أي حاجة.' },
+        { t: 'أكّد وادفع', d: 'إنستاباي، فودافون كاش، تحويل بنكي أو كاش.' },
+        { t: 'استلم طباعتك', d: 'استلم من القاهرة الجديدة أو اطلب توصيل. كل قطعة بتتراجع قبل ما تخرج.' },
+      ],
+    },
+    exploded: {
+      title: 'تشريح مشروع.',
+      lead: 'علبة ميكاترونكس نموذجية، متفككة. كل قطعة بخامة مختلفة لشغلانة مختلفة.',
+      parts: [
+        { t: 'غطا بفتحات تهوية', m: 'PETG', d: 'حيطان ٢٫٤ ملّي، فتحات للهوا' },
+        { t: 'غطا الزرار', m: 'TPU', d: 'طري، بيضغط السويتش اللي تحته' },
+        { t: 'حامل الحساس', m: 'PETG', d: 'شايل حساس ألتراسونيك بزاوية ١٥°' },
+        { t: 'البوردة بتاعتك', m: '—', d: 'قاعدة على ٤ رجول مطبوعة' },
+        { t: 'القاعدة', m: 'PLA', d: 'بلون البراند، فيها أماكن مسامير M3' },
+      ],
+      note: 'تصميم مثال يوضح تخطيط القطع، مش شغل عميل.',
+    },
+    playground: {
+      title: 'سطح الطباعة.',
+      lead: 'سطح طابعتنا ٢٥٦ × ٢٥٦ ملّي. ده بتاعك. نزّل قطع، ارميها، رصّها.',
+      add: { cube: 'مكعب', gear: 'ترس', nut: 'صامولة', tag: 'ميدالية', kubo: 'كوبو' },
+      clear: 'فضّي السطح', tilt: 'ميّل الموبايل', hint: 'اسحب، ارمي، رصّ.',
+    },
+    faq: {
+      title: 'أسئلة.',
+      items: [
+        { q: 'محتاجين ملف نوعه إيه؟', a: 'STL أو 3MF الأفضل، وSTEP وOBJ ينفعوا. صدّر الملف بالمقاس الحقيقي بالملّي. معندكش ملف؟ ابعت لينك موديل من MakerWorld أو Printables أو Thingiverse.' },
+        { q: 'أكبر قطعة تقدروا تطبعوها قد إيه؟', a: '٢٥٦ × ٢٥٦ × ٢٥٦ ملّي في قطعة واحدة. الموديلات الأكبر بتتقسم أجزاء تتطبع لوحدها وتتجمع.' },
+        { q: 'بتاخد وقت قد إيه؟', a: 'الشغلانة المتوسطة بتخلص في ٢–٣ أيام. عرض السعر فيه ميعاد الاستلام بالظبط، فبتعرف قبل ما تدفع.' },
+        { q: 'ممكن تصمموا الموديل؟', a: 'إحنا مش بنقدم تصميم. هات ملف 3D أو لينك موديل، وإحنا نضمن إنه يتطبع صح.' },
+        { q: 'أختار أنهي خامة؟', a: 'PLA للماكيتات وقطع العرض، PETG للقطع اللي هتشتغل، TPU لأي حاجة مرنة، ABS أو ASA للحرارة والشمس. مش متأكد؟ قولنا القطعة هتعمل إيه وإحنا نختار.' },
+        { q: 'السعر بيتحسب إزاي؟', a: 'من الخامة اللي القطعة بتاخدها والوقت اللي بتقضيه على الطابعة. القطع الصغيرة البسيطة رخيصة، والكبيرة أو البطيئة أغلى. الطلبة ليهم أسعار خاصة.' },
+      ],
+    },
+    cta: { title: 'ملفك جاهز؟', title2: 'ابعته دلوقتي.', lead: 'خد السعر ووقت الطباعة وميعاد الاستلام على واتساب.' },
     footer: {
-      tagline: "الدقة، مطبوعة.",
-      managed: "بإدارة كوبو، مكعب ليه رأي.",
-      pickup: "الاستلام في القاهرة الجديدة · التوصيل عند الطلب",
-      rights: "© ٢٠٢٦ The3DLab"
+      tagline: 'الدقة، مطبوعة.', managed: 'بإدارة كوبو، مكعب ليه رأي.',
+      pickup: 'الاستلام في القاهرة الجديدة · التوصيل عند الطلب', rights: '© ٢٠٢٦ The3DLab',
     },
     quote: {
-      name: "اسمك",
-      namePh: "عشان نعرف بنكلم مين",
-      email: "إيميلك",
-      emailPh: "هيوصلك عليه تأكيد الطلب",
-      emailBad: "اكتب إيميل صحيح علشان نبعتلك التأكيد.",
-      type: "هتطبع إيه؟",
-      types: {
-        student: "مشروع جامعة",
-        personal: "هدية أو حاجة شخصية",
-        part: "قطعة غيار أو قطعة مخصوصة",
-        business: "طلب لشركة",
-        kit: "قطعة من المحل"
-      },
-      material: "الخامة",
-      materialHelp: "ساعدوني أختار",
-      colours: "اللون/الألوان",
-      coloursPh: "مثلًا أسود، أو أبيض + برتقاني",
-      size: "الحجم تقريبًا؟",
-      sizes: {
-        s: "قد كف الإيد",
-        m: "لحد ١٥ سم",
-        l: "لحد ٢٥ سم",
-        xl: "أكبر (هتتقسم أجزاء)"
-      },
-      qty: "العدد",
-      date: "محتاجها يوم",
-      file: "معاك ملف الـ 3D؟",
-      files: {
-        yes: "أيوه (STL، 3MF، OBJ، STEP)",
-        link: "لينك موديل",
-        no: "لسه"
-      },
-      link: "لينك الموديل",
-      linkPh: "الصق لينك من MakerWorld أو Printables أو Thingiverse",
-      linkOk: "اللينك اتعرف",
-      linkBad: "ده مش شكل لينك موديل. الصق العنوان كامل.",
-      uni: "الجامعة (لأسعار الطلبة)",
-      uniPh: "مثلًا GIU، AUC، عين شمس",
-      notes: "حاجة تانية؟",
-      notesPh: "القطعة هتعمل إيه، المقاسات المهمة، تفاصيل الميعاد",
-      license: "بنراجع رخصة الموديل قبل الطباعة. بعض الموديلات على MakerWorld وPrintables وThingiverse للاستخدام الشخصي بس.",
-      msg: {
-        head: "أهلًا The3DLab، عايز أعرف السعر.",
-        name: "الاسم",
-        type: "المشروع",
-        material: "الخامة",
-        colours: "الألوان",
-        size: "الحجم",
-        qty: "العدد",
-        date: "محتاجها يوم",
-        file: "ملف 3D",
-        link: "لينك الموديل",
-        uni: "الجامعة",
-        notes: "ملاحظات",
-        end: "هبعت الملف هنا."
-      }
+      title: 'اعرف السعر.',
+      lead: 'املا الفورم وهيفتحلك واتساب وكل حاجة مكتوبة. ابعت ملفك هناك.',
+      name: 'اسمك', namePh: 'عشان نعرف بنكلم مين',
+      email: 'إيميلك', emailPh: 'هيوصلك عليه تأكيد الطلب', emailBad: 'اكتب إيميل صحيح علشان نبعتلك التأكيد.',
+      type: 'هتطبع إيه؟',
+      types: { student: 'مشروع جامعة', personal: 'هدية أو حاجة شخصية', part: 'قطعة غيار أو قطعة مخصوصة', business: 'طلب لشركة', kit: 'قطعة من المحل' },
+      material: 'الخامة', materialHelp: 'ساعدوني أختار',
+      colours: 'اللون/الألوان', coloursPh: 'مثلًا أسود، أو أبيض + برتقاني',
+      size: 'الحجم تقريبًا؟', sizes: { s: 'قد كف الإيد', m: 'لحد ١٥ سم', l: 'لحد ٢٥ سم', xl: 'أكبر (هتتقسم أجزاء)' },
+      qty: 'العدد', date: 'محتاجها يوم', file: 'معاك ملف الـ 3D؟',
+      files: { yes: 'أيوه (STL، 3MF، OBJ، STEP)', link: 'لينك موديل', no: 'لسه' },
+      link: 'لينك الموديل', linkPh: 'الصق لينك من MakerWorld أو Printables أو Thingiverse',
+      linkOk: 'اللينك اتعرف', linkBad: 'ده مش شكل لينك موديل. الصق العنوان كامل.',
+      uni: 'الجامعة (لأسعار الطلبة)', uniPh: 'مثلًا GIU، AUC، عين شمس',
+      notes: 'حاجة تانية؟', notesPh: 'القطعة هتعمل إيه، المقاسات المهمة، تفاصيل الميعاد',
+      send: 'ابعت على واتساب', sending: 'بنفتح واتساب…',
+      sent: 'واتساب مفتوح والرسالة جاهزة. دوس إرسال هناك، وبعدين ابعت ملفك. وإيميل التأكيد في السكة.',
+      note: 'هيوصلك إيميل تأكيد. ومفيش حاجة بتتبعت على واتساب غير لما تدوس إرسال هناك.',
+      license: 'بنراجع رخصة الموديل قبل الطباعة. بعض الموديلات على MakerWorld وPrintables وThingiverse للاستخدام الشخصي بس.',
+      msg: { head: 'أهلًا The3DLab، عايز أعرف السعر.', name: 'الاسم', type: 'المشروع', material: 'الخامة', colours: 'الألوان', size: 'الحجم', qty: 'العدد', date: 'محتاجها يوم', file: 'ملف 3D', link: 'لينك الموديل', uni: 'الجامعة', notes: 'ملاحظات', end: 'هبعت الملف هنا.' },
     },
     pages: {
       students: {
-        deadlineTitle: "احسبها بالعكس من المناقشة.",
-        deadlineLead: "اختار ميعاد المناقشة، وهنقولك تبعت ملفك إمتى عشان يبقى عندك وقت تجرّب وتصلّح.",
-        discussion: "ميعاد المناقشة",
-        sendBy: "ابعت ملفك قبل",
-        ideal: "الأفضل",
-        latest: "آخر ميعاد",
-        deadlineNote: "محسوبة على متوسط ٢–٣ أيام للطباعة، زائد وقت تجرّب فيه القطعة. في موسم المشاريع، بدري أضمن."
-      }
-    }
-  }
+        title: 'مشروع تخرجك، مطبوع.',
+        lead: 'علب ميكاترونكس، شاسيه روبوت، تروس، ماكيتات عمارة ونماذج منتجات، في ميعادها، وبأسعار الطلبة.',
+        jobsTitle: 'الطلبة بيطبعوا معانا إيه',
+        jobs: [
+          { t: 'ميكاترونكس وروبوتكس', d: 'علب، شاسيه، حوامل حساسات وجيربوكس مقاسها مظبوط على المكونات اللي اشتريتها.' },
+          { t: 'ماكيتات عمارة', d: 'مباني وأرض وتفاصيل بمقياس رسم، بتتطبع أجزاء وتتجمع.' },
+          { t: 'تصميم منتجات', d: 'دراسات شكل وموديلات عرض تسلّمها للجنة في إيدها.' },
+          { t: 'قطع معامل وأبحاث', d: 'تثبيتات، حوامل، وصلات ومنصات تجارب.' },
+        ],
+        deadlineTitle: 'احسبها بالعكس من المناقشة.',
+        deadlineLead: 'اختار ميعاد المناقشة، وهنقولك تبعت ملفك إمتى عشان يبقى عندك وقت تجرّب وتصلّح.',
+        discussion: 'ميعاد المناقشة', sendBy: 'ابعت ملفك قبل', ideal: 'الأفضل', latest: 'آخر ميعاد',
+        deadlineNote: 'محسوبة على متوسط ٢–٣ أيام للطباعة، زائد وقت تجرّب فيه القطعة. في موسم المشاريع، بدري أضمن.',
+        tipsTitle: 'أربع حاجات بتنقذ مشروعك.',
+        tips: [
+          { t: 'صمّم بالملّي.', d: 'أغلب الملفات اللي بتبوظ مقاسها غلط ١٠ أو ١٠٠٠ مرة.' },
+          { t: 'سيب خلوص ٠٫٢–٠٫٤ ملّي.', d: 'القطع اللي بتدخل في بعض محتاجة مسافة، وإلا مش هتركب.' },
+          { t: 'الحيطان ١٫٢ ملّي على الأقل.', d: 'الحيطان الأرفع بتطلع ضعيفة أو مبتطلعش خالص.' },
+          { t: 'اطبع قطعة تجربة.', d: 'أي حاجة لازم تركب على موتور أو بوردة، جرّب جزء صغير منها الأول.' },
+        ],
+      },
+      individuals: {
+        title: 'الحاجة اللي مكنتش لاقيها.',
+        lead: 'هدايا عليها اسم، الكليب اللي اتكسر، الحامل اللي مكتبك محتاجه. لو فيه موديل ليها، بنطبعها.',
+        jobsTitle: 'الأفراد بيحبوا يطبعوا',
+        jobs: [
+          { t: 'هدايا بالاسم', d: 'أسماء وتواريخ ووشوش على ميداليات وأباجورات ومجسمات.' },
+          { t: 'تصليحات وقطع غيار', d: 'الكليب أو الزرار أو المفصلة أو الغطا اللي اتكسر، بخامة بتعيش.' },
+          { t: 'المكتب والبيت', d: 'حوامل، منظمات، Shelf Buddies وديكور.' },
+          { t: 'قطع للفانز', d: 'مجسمات وقطع عرض لرفّك.' },
+        ],
+        handyTitle: 'معندكش ملف؟ لاقي موديل في دقيقتين.',
+        handy: [
+          { t: 'افتح MakerWorld', d: 'من تطبيق Bambu Handy أو makerworld.com. وPrintables وThingiverse كمان.' },
+          { t: 'دوّر على موديل', d: 'ابحث عن اللي عايزه: "حامل سماعة"، "حامل موبايل"، عربية، ميدالية باسم.' },
+          { t: 'انسخ اللينك', d: 'دوس Share وبعدين Copy link.' },
+          { t: 'الصقه في فورم السعر', d: 'بنتأكد إنه بيتطبع كويس وإن رخصته تسمح، وبنبعتلك السعر.' },
+        ],
+      },
+      business: {
+        title: 'نماذج أولية وكميات، من غير حد أدنى.',
+        lead: 'جرّب التصميم قبل الإسطمبات، اطبع منتجات بالبراند لإيفنت، أو كمية صغيرة من قطعة. نفس المعمل، نفس الدقة، بفاتورة.',
+        jobsTitle: 'الشركات بتطبع إيه',
+        jobs: [
+          { t: 'نماذج أولية', d: 'موديلات تجرّبها في إيدك قبل ما تلتزم بالإنتاج.' },
+          { t: 'منتجات بالبراند', d: 'ميداليات باللوجو، ستاندات عرض وقطع مكتب بألوان البراند.' },
+          { t: 'كميات صغيرة', d: 'عشرات القطع المتطابقة، كل واحدة بتتقارن بالأولى.' },
+          { t: 'تثبيتات وأدوات', d: 'حوامل ومرشدات مخصوصة لورشتك أو خط الإنتاج.' },
+        ],
+        whyTitle: 'ليه معمل صغير ينفع في ده',
+        why: [
+          { t: 'خط مباشر', d: 'بتكلم الشخص اللي مشغّل الطابعة.' },
+          { t: 'تعديلات بسرعة', d: 'غيّر الملف، وخد النسخة الجاية في أيام مش أسابيع.' },
+          { t: 'أربع ألوان', d: 'اللوجو بتاعك بألوانه الحقيقية، في طبعة واحدة.' },
+        ],
+      },
+      collectors: {
+        title: 'محل المعمل.',
+        lead: 'قطع جاهزة من مجموعاتنا، بتتطبع حسب الطلب في القاهرة الجديدة. اطلب على واتساب، وأغلب القطع بتجهز في ٢–٣ أيام.',
+        lines: [
+          { k: 'kit', t: 'كيت كاردز', d: 'المجموعة المميزة بتاعتنا: عربيات بتيجي مفرودة على كارت مطبوع زي الموديل كيت. افصل القطع، ركّبها، واعرضها.', s: 'قريبًا', wa: 'أهلًا The3DLab، مهتم بالكيت كاردز.' },
+          { k: 'buddy', t: 'Shelf Buddies', d: 'رفقا صغيرين للمكتب والرف ليهم شخصية. اختار الشخصية والألوان.', s: 'اطلب دلوقتي', wa: 'أهلًا The3DLab، عايز أطلب Shelf Buddy.' },
+          { k: 'key', t: 'ميداليات كورة', d: 'ميدالية بتقف كحامل موبايل، بألوان فريقك. ضيف اسم أو رقم.', s: 'اطلب دلوقتي', wa: 'أهلًا The3DLab، عايز ميدالية كورة.' },
+          { k: 'fan', t: 'مجسمات وديكور للفانز', d: 'قطع للمكتب والرف للحاجات اللي بتحبها: مجسمات، ستاندات، لافتات وقطع عرض.', s: 'اطلب دلوقتي', wa: 'أهلًا The3DLab، عايز قطعة للفانز.' },
+          { k: 'drop', t: 'دروبس محدودة', d: 'كميات صغيرة مترقمة من تصميمات جديدة، بنعلن عنها الأول على إنستجرام. لما تخلص، بتخلص.', s: 'على إنستجرام', wa: 'أهلًا The3DLab، قولي على الدروب الجاي.' },
+          { k: 'any', t: 'أي حاجة تانية', d: 'شفت حاجة أونلاين؟ ابعت اللينك من MakerWorld أو Printables أو Thingiverse وإحنا نطبعهالك.', s: 'ابعت لينك', wa: 'أهلًا The3DLab، لقيت موديل عايز أطبعه: ' },
+        ],
+        order: 'اطلب على واتساب', follow: 'تابعنا على إنستجرام', link: 'ابعت لينك',
+        kitTitle: 'كيت كاردز: افصل، ركّب، اعرض.',
+        how: [
+          { t: 'افصل', d: 'كل القطع على فريم مطبوع واحد.' },
+          { t: 'ركّب', d: 'من غير غرا ولا عدة. القطع بتدخل في بعض.' },
+          { t: 'اعرض', d: 'عربية كاملة لمكتبك أو رفّك.' },
+        ],
+        soon: 'أول مجموعة كيت كاردز بتتجهز.',
+        waitlist: 'سجّل في انتظار الكيت كاردز',
+        waMsg: 'أهلًا The3DLab، ضيفني على قائمة انتظار الكيت كاردز.',
+        custom: 'كل قطعة ينفع تتخصص: ألوان، أسماء، أرقام. قولها بس في رسالتك.',
+      },
+      work: {
+        title: 'بنطبع إيه.',
+        lead: 'أمثلة لنوع القطع اللي بتعدّي على المعمل. صور الشغل الحقيقي جاية قريب؛ دي الفئات اللي بنطبعها أكتر.',
+        filters: { all: 'الكل', student: 'الطلبة', personal: 'الأفراد', business: 'الشركات' },
+      },
+      lab: {
+        title: 'المعمل.',
+        lead: 'طابعة واحدة، شغالة بعناية. ده بالظبط اللي تقدر تعمله.',
+        machine: 'الماكينة', machineName: 'Elegoo Centauri Carbon 2 مع Canvas',
+        specs: [
+          ['حجم الطباعة', '٢٥٦ × ٢٥٦ × ٢٥٦ ملّي'], ['ألوان في نفس القطعة', 'لحد ٤ (Canvas)'],
+          ['دقة الطباعة (حسب المصنع)', '±٠٫١ ملّي'], ['سُمك الطبقة', '٠٫١–٠٫٤ ملّي'],
+          ['الفوهة', 'ستيل مقوّى، لحد ٣٥٠ درجة'], ['السطح', 'بيسخن لحد ١١٠ درجة'],
+          ['الهيكل', 'CoreXY، مقفول بالكامل'], ['المراقبة', 'كاميرا مدمجة، كل طبعة متسجلة'],
+        ],
+        materialsTitle: 'الخامات',
+        coloursTitle: 'الألوان',
+        coloursLead: 'تقريبًا أي لون تقوله، ومعاه تشطيبات سيلك ومطفي وبتنور في الضلمة وشفاف، حسب الطلب.',
+        processTitle: 'كل طبعة بتتراجع.',
+        process: [
+          { t: 'مراجعة الملف', d: 'المقاس، سُمك الحيطان، وإنه ينفع يتطبع، قبل عرض السعر.' },
+          { t: 'التقطيع', d: 'سُمك الطبقة والحيطان والحشو والسنادات حسب شغلانة القطعة.' },
+          { t: 'الطباعة', d: 'متراقبة بالكاميرا من الأول للآخر.' },
+          { t: 'الفحص', d: 'بتتقاس وتتنضف وتتراجع قبل ما تخرج.' },
+        ],
+        secret: 'فيه صندوق طبعات فاشلة مستخبي في مكان ما في الموقع. كوبو عارف فين.',
+      },
+      reject: {
+        title: 'صندوق الفشل.',
+        lead: 'كل معمل عنده واحد. دي الطبعات اللي فشلت، واللي اتعلمناه منها. انت لقيته، فكوبو بقى واثق فيك.',
+        items: [
+          { t: 'وحش الإسباجيتي', d: 'سنادة فلتت عند الطبقة ٤٠، والفوهة كملت تطبع في الهوا. الدرس: راجع لزق أول طبقة مرتين.' },
+          { t: 'الميدالية الـ ١٠٠٠ ضعف', d: 'ملف متصدّر بالمتر مش بالملّي. كانت هتطلع عرضها ٤ كيلو. الدرس: دايمًا راجع المقاس.' },
+          { t: 'البرج المايل', d: 'قطعة طويلة ورفيعة من غير brim. اتهزت واتزحلقت. الدرس: القطع الطويلة لازم brim.' },
+          { t: 'مدينة الخيوط', d: 'خامة رطبة سابت شعر في كل حتة. الدرس: نشّف البكر. (كوبو احتفظ بشعرة.)' },
+        ],
+      },
+      notFound: { title: 'الطبقة مش موجودة.', lead: 'الصفحة دي مخلصتش طباعة. كوبو دوّر في كل حتة.' },
+    },
+    kubo: {
+      hello: 'أهلًا. أنا كوبو. قصة طويلة.',
+      hi: ['أهلًا.', 'لسه هنا.', 'كمّل.'],
+      build: 'انزل بالراحة. بحب الحتة دي.',
+      filament: 'أنا PLA على فكرة.',
+      exploded: 'إيه ده. رجّعه زي ما كان.',
+      playground: 'ارميني. لو تقدر.',
+      steps: 'أربع خطوات. سهلة.',
+      cta: 'من هنا السحر بيبدأ.',
+      faq: 'اسألني أي حاجة. بالملّي.',
+      sleep: 'بطبع تعسيلة…',
+      click: ['إيه.', 'بتزغزغ.', 'أنا مكعب مش زرار.', 'بس.', 'بجد.', 'خلاص خلاص…'],
+      dizzy: 'دايخ. تعالى ورايا.',
+      named: 'قلت اسمي!',
+      sent: 'اتبعت. هسخّن الطابعة.',
+      hide: 'خبّي كوبو', show: 'رجّع كوبو',
+    },
+    shortcuts: {
+      title: 'اختصارات الكيبورد',
+      items: [['T', 'تغيير الوضع'], ['L', 'تغيير اللغة'], ['M', 'كتم الصوت'], ['W', 'افتح واتساب'], ['G ثم H', 'الرئيسية'], ['?', 'اعرض الشيت ده'], ['Esc', 'إغلاق']],
+      secret: 'فيه زراير مش في الليستة دي.',
+    },
+  },
 } as const;
 
 export type Lang = keyof typeof strings;

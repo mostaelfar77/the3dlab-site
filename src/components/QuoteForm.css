@@ -14,21 +14,16 @@
 .qf-chip input { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; }
 .qf-chip span { display: inline-flex; align-items: center; min-height: 42px; padding: 0 15px; border-radius: var(--r-pill); border: 1.5px solid var(--line-strong); font-size: 15px; font-weight: 550; transition: background-color .2s, color .2s, border-color .2s, transform .3s var(--ease-spring); }
 .qf-chip:hover span { border-color: var(--ink); }
-.qf-chip input:checked + span { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.qf-chip input:checked + span { background: var(--ink); color: var(--bg); border-color: var(--ink); transform: translateY(-1px); }
 .qf-chip input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
 .qf-hint { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-muted); }
 .qf-hint svg { width: 16px; height: 16px; }
 .qf-hint.is-ok { color: var(--whatsapp); font-weight: 600; }
 .qf-hint.is-bad { color: var(--orange-ink); }
 .qf-send { width: 100%; min-height: 58px; font-size: 17px; }
+.qf > div:has(> .qf-send), .qf .magnet { width: 100%; }
 @media (max-width: 560px) { .qf-two { grid-template-columns: 1fr; } }
 
 .qf-hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .qf input[aria-invalid] { border-color: var(--orange-ink); }
-[dir="rtl"] .qf input[type=email], [dir="rtl"] .qf input[type=tel] { text-align: right; }
-
-.qf-fail { display: grid; gap: 8px; padding: 16px; border-radius: var(--r-md); border: 1.5px solid var(--orange-ink); background: color-mix(in srgb, var(--orange) 8%, var(--surface)); }
-.qf-fail p { color: var(--ink-muted); font-size: 15px; }
-.qf-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
-.qf-done { justify-items: start; gap: 16px; }
-.qf-done .lead { color: var(--ink); }
+[dir="rtl"] .qf input[type=email] { text-align: right; }
