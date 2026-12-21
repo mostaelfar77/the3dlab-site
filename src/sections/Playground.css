@@ -1,6 +1,0 @@
-.pg-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 32px 0 16px; }
-.pg-tools .pill:disabled { opacity: .5; }
-.pg-clear { margin-inline-start: auto; }
-.pg-plate { position: relative; height: clamp(360px, 52vw, 560px); border-radius: var(--r-lg); background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; touch-action: pan-y; }
-.pg-plate canvas { position: absolute; inset: 0; }
-.pg-dim { position: absolute; left: 24px; right: 24px; bottom: 12px; pointer-events: none; }

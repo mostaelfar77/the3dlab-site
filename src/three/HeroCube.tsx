@@ -6,8 +6,6 @@ import { Scene } from './Scene';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import * as THREE from 'three';
 import { layerTexture, BRAND } from './common';
-import { useStore } from '../lib/store';
-import { sound } from '../lib/sound';
 
 const pointer = { x: 0, y: 0 };
 if (typeof window !== 'undefined') {
@@ -92,9 +90,9 @@ function Cube({ awake, draft, spin }: { awake: boolean; draft: boolean; spin: { 
 }
 
 export default function HeroCube({ awake }: { awake: boolean }) {
-  const { draft } = useStore();
+  const draft = false;
   const spin = useRef(0);
-  const tap = () => { spin.current = 1; sound.play('tumble'); };
+  const tap = () => { spin.current = 1; };
   const cube = <Cube awake={awake} draft={draft} spin={spin} />;
   return (
     <Scene camera={{ position: [0, 0.4, 7.2], fov: 32 }}>
@@ -105,7 +103,7 @@ export default function HeroCube({ awake }: { awake: boolean }) {
         ? <group onClick={tap}>{cube}</group>
         : (
           <PresentationControls global={false} cursor={false} snap speed={1.4} zoom={1} rotation={[0, 0, 0]} polar={[-0.5, 0.5]} azimuth={[-Infinity, Infinity]}>
-            <group onPointerDown={() => sound.play('click')} onDoubleClick={tap}>{cube}</group>
+            <group onDoubleClick={tap}>{cube}</group>
           </PresentationControls>
         )}
     </Scene>

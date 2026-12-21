@@ -3,7 +3,6 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { Scene } from './Scene';
 import * as THREE from 'three';
 import { roundedPoly, BRAND } from './common';
-import { useStore } from '../lib/store';
 
 import { TOWER_LAYERS } from './constants';
 export { TOWER_LAYERS };
@@ -107,7 +106,7 @@ function FitCamera() {
 }
 
 export default function PrintTower({ progress, color }: { progress: { current: number }; color: string }) {
-  const { draft } = useStore();
+  const draft = false;
   return (
     <Scene camera={{ position: [4.8, 2.9, 5.8], fov: 30 }} onCreated={({ camera }) => camera.lookAt(0, -0.2, 0)}>
       <ambientLight intensity={0.85} />
