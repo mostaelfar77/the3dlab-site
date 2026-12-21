@@ -48,12 +48,15 @@ function handleRequest_(d, skipLimits) {
   var email = clean_(d.email, 120).toLowerCase();
   if (!/^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(email)) return { ok: false, error: 'email' };
 
+  // Your copy is ALWAYS sent. Only the customer's confirmation is limited (one per address per 10 minutes),
+  // so nobody can use the form to flood someone else's inbox.
+  var sendCustomer = true;
   if (!skipLimits) {
     var cache = CacheService.getScriptCache();
     var key = 'r_' + Utilities.base64EncodeWebSafe(email).slice(0, 200);
-    if (cache.get(key)) return { ok: true, throttled: true }; // one confirmation per address per 10 minutes
-    cache.put(key, '1', 600);
-    if (MailApp.getRemainingDailyQuota() < 4) return { ok: false, error: 'quota' };
+    if (cache.get(key)) sendCustomer = false; else cache.put(key, '1', 600);
+    if (MailApp.getRemainingDailyQuota() < 1) return { ok: false, error: 'quota' };
+    if (MailApp.getRemainingDailyQuota() < 2) sendCustomer = false;
   }
 
   var r = {
@@ -71,16 +74,21 @@ function handleRequest_(d, skipLimits) {
     uni: clean_(d.uni, 80),
     notes: clean_(d.notes, 800),
     whatsapp: clean_(d.whatsapp, 1500),
-    ref: 'W-' + Utilities.formatDate(new Date(), TZ, 'yyMMdd-HHmm')
+    ref: 'W-' + Utilities.formatDate(new Date(), TZ, 'yyMMdd-HHmm') + String(Math.floor(Math.random() * 90) + 10)
   };
-
-  var c = buildCustomerEmail(r);
-  GmailApp.sendEmail(r.email, c.subject, c.text, { htmlBody: c.html, name: 'The3DLab', replyTo: OWNER });
 
   var o = buildOwnerEmail(r);
   GmailApp.sendEmail(OWNER, o.subject, o.text, { htmlBody: o.html, name: 'The3DLab website', replyTo: r.email });
 
-  return { ok: true, ref: r.ref };
+  var confirmed = false;
+  if (sendCustomer) {
+    try {
+      var c = buildCustomerEmail(r);
+      GmailApp.sendEmail(r.email, c.subject, c.text, { htmlBody: c.html, name: 'The3DLab', replyTo: OWNER });
+      confirmed = true;
+    } catch (err) { console.error('confirmation failed', err); } // your copy already went out
+  }
+  return { ok: true, ref: r.ref, confirmed: confirmed };
 }
 
 function niceDate_(iso, ar) {
@@ -116,7 +124,7 @@ var COPY = {
     title: 'We’ve got your request.',
     lead: function (r) {
       return 'Thanks' + (r.name ? ', ' + esc(r.name) : '') + '. Your request is confirmed on our side and we’re already on it. ' +
-        'Next, we’ll message you on WhatsApp with a price, the print time and a pickup date, before you pay anything.';
+        'Next, we’ll reply on WhatsApp with a price, the print time and a pickup date, before you pay anything.';
     },
     summary: 'Your request',
     labels: { ref: 'Reference', type: 'Project', material: 'Material', colours: 'Colours', size: 'Size', qty: 'Quantity', date: 'Needed by', file: '3D file', link: 'Model link', uni: 'University', notes: 'Notes' },
@@ -143,7 +151,7 @@ var COPY = {
     title: 'طلبك وصلنا.',
     lead: function (r) {
       return 'شكرًا' + (r.name ? ' يا ' + esc(r.name) : '') + '. طلبك اتأكد عندنا وبدأنا نشتغل عليه. ' +
-        'الخطوة الجاية: هنكلمك على واتساب بالسعر ووقت الطباعة وميعاد الاستلام، قبل ما تدفع أي حاجة.';
+        'الخطوة الجاية: هنرد عليك على واتساب بالسعر ووقت الطباعة وميعاد الاستلام، قبل ما تدفع أي حاجة.';
     },
     summary: 'تفاصيل طلبك',
     labels: { ref: 'رقم الطلب', type: 'المشروع', material: 'الخامة', colours: 'الألوان', size: 'المقاس', qty: 'الكمية', date: 'مطلوب يوم', file: 'ملف ثلاثي الأبعاد', link: 'لينك الموديل', uni: 'الجامعة', notes: 'ملاحظات' },

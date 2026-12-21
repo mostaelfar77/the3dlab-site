@@ -40,7 +40,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const h = document.documentElement;
     h.lang = lang; h.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    document.title = strings[lang].meta.title;
   }, [lang]);
   useEffect(() => {
     document.documentElement.dataset.theme = theme;

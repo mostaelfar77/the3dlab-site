@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
-import { StoreProvider } from './lib/store';
+import { StoreProvider, useStore } from './lib/store';
 import { LoadedCtx } from './lib/loaded';
 import { initScroll, ScrollTrigger } from './lib/scroll';
 import { TransitionProvider } from './components/Transition';
@@ -17,6 +17,16 @@ function Shell() {
   const [loaded, setLoaded] = useState(false);
   const loc = useLocation();
   const done = useCallback(() => setLoaded(true), []);
+  const { t, lang } = useStore();
+  // Each page gets its own browser-tab title (it was the same everywhere)
+  useEffect(() => {
+    const keys: Record<string, keyof typeof t.nav> = {
+      '/students': 'students', '/individuals': 'individuals', '/business': 'business', '/shop': 'collectors',
+      '/collectors': 'collectors', '/work': 'work', '/lab': 'lab', '/quote': 'quote',
+    };
+    const k = keys[loc.pathname];
+    document.title = k ? `${t.nav[k]} | The3DLab` : t.meta.title;
+  }, [loc.pathname, lang, t]);
   useEffect(() => { initScroll(); }, []);
   useEffect(() => { const id = setTimeout(() => ScrollTrigger.refresh(), 300); return () => clearTimeout(id); }, [loc.pathname, loaded]);
   const page = (

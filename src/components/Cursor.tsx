@@ -21,6 +21,12 @@ export function Cursor() {
     const xR = gsap.quickTo(r, 'x', { duration: fast * 3, ease: 'power3' }), yR = gsap.quickTo(r, 'y', { duration: fast * 3, ease: 'power3' });
     let current: Element | null = null;
     let shown = false;
+    let lastX = -1, lastY = -1;
+    const targetAt = (el: Element | null) => {
+      const t = el?.closest?.('[data-cursor], a, button, [role="button"], input, textarea, select, label') ?? null;
+      if (t && t.matches('input, textarea, select')) t.setAttribute('data-cursor', 'text');
+      return t;
+    };
 
     const setState = (target: Element | null) => {
       if (target === current) return;
@@ -43,21 +49,30 @@ export function Cursor() {
     const move = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') return;
       if (!shown) { shown = true; d.style.opacity = '1'; r.style.opacity = '1'; }
+      lastX = e.clientX; lastY = e.clientY;
       xD(e.clientX); yD(e.clientY); xR(e.clientX); yR(e.clientY);
       dm.style.transform = `translate(${e.clientX + 18}px, ${e.clientY + 18}px)`;
-      const el = (e.target as Element)?.closest?.('[data-cursor], a, button, [role="button"], input, textarea, select, label');
-      setState(el && (el.matches('input, textarea, select') ? el.setAttribute('data-cursor', 'text') : 0, el));
+      setState(targetAt(e.target as Element));
+    };
+    // Scrolling moves the page under a still mouse: re-check what's under it so no label gets stuck.
+    let scrollRaf = 0;
+    const onScroll = () => {
+      if (!shown || scrollRaf) return;
+      scrollRaf = requestAnimationFrame(() => { scrollRaf = 0; setState(targetAt(document.elementFromPoint(lastX, lastY))); });
     };
     const down = () => r.classList.add('is-down');
     const up = () => r.classList.remove('is-down');
     const leave = () => { shown = false; d.style.opacity = '0'; r.style.opacity = '0'; };
     window.addEventListener('pointermove', move, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('pointerdown', down);
     window.addEventListener('pointerup', up);
     document.documentElement.addEventListener('pointerleave', leave);
     return () => {
       document.documentElement.classList.remove('has-cursor');
       window.removeEventListener('pointermove', move);
+      window.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(scrollRaf);
       window.removeEventListener('pointerdown', down);
       window.removeEventListener('pointerup', up);
       document.documentElement.removeEventListener('pointerleave', leave);

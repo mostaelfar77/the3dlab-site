@@ -12,9 +12,11 @@
 }
 .c-label { font: 600 11px/1 var(--sans); color: var(--on-accent); white-space: nowrap; opacity: 0; transition: opacity .2s; letter-spacing: -.005em; }
 html[lang="ar"] .c-label { font-family: var(--arabic); font-size: 12px; }
-.c-ring.is-link { width: 64px; height: 64px; margin: -32px 0 0 -32px; background: color-mix(in srgb, var(--yellow) 85%, transparent); border-color: var(--yellow); }
+.c-ring.is-link { width: 56px; height: 56px; margin: -28px 0 0 -28px; background: color-mix(in srgb, var(--yellow) 14%, transparent); border: 2px solid var(--yellow); }
+/* Over links and buttons the label sits beside the ring as a small tag, so the button's own text stays readable */
+.c-ring.is-link .c-label { position: absolute; left: calc(100% + 6px); top: 50%; translate: 0 -50%; background: var(--yellow); color: var(--navy); padding: 5px 8px; border-radius: var(--r-xs); }
+html[dir="rtl"] .c-ring.is-link .c-label { left: auto; right: calc(100% + 6px); }
 .c-ring.is-link .c-label:not(:empty) { opacity: 1; }
-.c-ring.is-link:has(.c-label:not(:empty)) { width: 84px; height: 84px; margin: -42px 0 0 -42px; }
 .c-ring.is-drag { width: 92px; height: 92px; margin: -46px 0 0 -46px; background: var(--orange); border-color: var(--orange); }
 .c-ring.is-drag .c-label { opacity: 1; }
 .c-ring.is-dim { width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 3px; border-color: var(--orange); }

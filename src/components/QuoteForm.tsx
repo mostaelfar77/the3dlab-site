@@ -20,6 +20,7 @@ export function QuoteForm({ defaultType = 'student' }: { defaultType?: TypeKey }
   const [file, setFile] = useState<'yes' | 'link' | 'no'>('yes');
   const [link, setLink] = useState('');
   const [sent, setSent] = useState(false);
+  const [emailed, setEmailed] = useState(false);
   const [emailBad, setEmailBad] = useState(false);
   const linkInfo = useMemo(() => {
     if (!link.trim()) return null;
@@ -64,8 +65,11 @@ export function QuoteForm({ defaultType = 'student' }: { defaultType?: TypeKey }
         file: q.files[file], link: file === 'link' ? link.trim() : '',
         uni: type === 'student' ? v('uni') : '', notes: v('notes'), whatsapp: text, website: v('website'),
       };
-      // text/plain keeps this a "simple" request (no CORS preflight, which Apps Script can't answer)
-      fetch(SITE.requestMailEndpoint, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+      // text/plain keeps this a "simple" request (no CORS preflight, which Apps Script can't answer).
+      // Its reply is readable, so the email line only shows once the email really went out.
+      setEmailed(false);
+      fetch(SITE.requestMailEndpoint, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+        .then(r => r.json()).then(j => { if (j && j.ok && j.confirmed !== false) setEmailed(true); })
         .catch(() => {});
     } else if (SITE.leadEmailEndpoint) {
       fetch(SITE.leadEmailEndpoint, {
@@ -137,7 +141,7 @@ export function QuoteForm({ defaultType = 'student' }: { defaultType?: TypeKey }
           <button className="btn btn-primary qf-send" type="submit"><span className="btn-label"><IconChat />{q.send}</span></button>
         </Magnetic>
       </ClickSpark>
-      <p className="small" role="status" aria-live="polite">{sent ? q.sent : q.note}</p>
+      <p className="small" role="status" aria-live="polite">{sent ? <>{q.sent}{emailed && <> {q.sentEmail}</>}</> : q.note}</p>
     </form>
   );
 }

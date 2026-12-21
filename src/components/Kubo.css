@@ -2,6 +2,9 @@
 html[dir="rtl"] .kb { justify-items: start; }
 .kb > * { pointer-events: auto; }
 .kb:not(.is-on) { visibility: hidden; }
+.kb { transition: opacity .25s var(--ease-out), translate .25s var(--ease-out); }
+.kb.is-away { opacity: 0; translate: 0 24px; pointer-events: none; }
+.kb.is-away > * { pointer-events: none; }
 .kb-body { position: relative; display: grid; justify-items: center; }
 .kb-hit { display: block; padding: 10px; border-radius: 16px; }
 .kb-stage { --s: 62px; width: calc(var(--s) * 1.45); height: calc(var(--s) * 1.5); display: grid; place-items: center; perspective: 900px; }

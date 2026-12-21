@@ -4,7 +4,7 @@ import { useStore } from '../lib/store';
 import { kubo, type Mood } from '../lib/kubo';
 import { gsap } from '../lib/scroll';
 import { sound } from '../lib/sound';
-import { reducedMotion, isPhone } from '../lib/device';
+import { reducedMotion, isPhone, isTouch } from '../lib/device';
 import { useGo } from './Transition';
 import { IsoCube } from './IsoCube';
 import './Kubo.css';
@@ -42,6 +42,7 @@ export function Kubo() {
   const [mood, setMood] = useState<Mood>('idle');
   const [bubble, setBubble] = useState<string | null>(null);
   const [visible, setVisible] = useState(false);
+  const [away, setAway] = useState(false);
   const clicks = useRef(0);
   const bubbleTimer = useRef<number>(0);
   const baseMood = useRef<Mood>('idle');
@@ -56,6 +57,25 @@ export function Kubo() {
     check(); addEventListener('scroll', check, { passive: true });
     const id = setInterval(check, 800);
     return () => { removeEventListener('scroll', check); clearInterval(id); };
+  }, [loc.pathname]);
+
+  // On phones Kubo sits over the bottom corner of the page. He steps aside while someone types,
+  // or while a form or a grid of cards passes behind him, so he never hides a field or a product.
+  useEffect(() => {
+    if (!isTouch) return;
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      const a = document.activeElement;
+      if (a && a.matches('input, textarea, select')) { setAway(true); return; }
+      const zoneTop = innerHeight - 170;
+      setAway(Array.from(document.querySelectorAll('.qf, .shop-grid, .work-grid, .jobs, .doors-grid'))
+        .some(el => { const r = el.getBoundingClientRect(); return r.top < innerHeight - 40 && r.bottom > zoneTop; }));
+    };
+    const soon = () => { if (!raf) raf = requestAnimationFrame(check); };
+    check();
+    addEventListener('scroll', soon, { passive: true }); addEventListener('focusin', soon); addEventListener('focusout', () => setTimeout(soon, 50));
+    return () => { removeEventListener('scroll', soon); removeEventListener('focusin', soon); cancelAnimationFrame(raf); };
   }, [loc.pathname]);
 
   useEffect(() => {
@@ -189,7 +209,7 @@ export function Kubo() {
     );
   }
   return (
-    <div className={`kb${visible ? ' is-on' : ''}`} ref={root}>
+    <div className={`kb${visible ? ' is-on' : ''}${away ? ' is-away' : ''}`} ref={root} aria-hidden={away || undefined}>
       {bubble && <div className="kb-bubble" role="status">{bubble}</div>}
       <div className="kb-body" ref={body}>
         <button className="kb-hit" onClick={onClick} aria-label="Kubo" data-cursor-label="Kubo">
