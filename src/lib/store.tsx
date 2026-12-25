@@ -1,4 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { localize, splitPath } from './route';
 import { strings, type Lang, type Strings } from './strings';
 import { sound } from './sound';
 
@@ -14,15 +16,8 @@ type Ctx = {
 const read = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
 const write = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* storage unavailable */ } };
 
-function initialLang(): Lang {
-  const q = new URLSearchParams(location.search).get('lang');
-  if (q === 'ar' || q === 'en') return q;
-  const s = read('lang');
-  if (s === 'ar' || s === 'en') return s;
-  const prefs = navigator.languages?.length ? navigator.languages : [navigator.language || 'en'];
-  return prefs.some(l => /^ar\b/i.test(l)) ? 'ar' : 'en';
-}
 function initialTheme(): Theme {
+  if (typeof window === 'undefined') return 'dark';
   const s = read('theme');
   if (s === 'light' || s === 'dark') return s;
   return matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
@@ -31,7 +26,10 @@ function initialTheme(): Theme {
 const StoreCtx = createContext<Ctx | null>(null);
 
 export function StoreProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(initialLang);
+  // The address decides the language: / is English, /ar is Arabic. First visits are routed in index.html.
+  const loc = useLocation();
+  const navigate = useNavigate();
+  const { lang, path } = splitPath(loc.pathname);
   const [theme, setTheme] = useState<Theme>(initialTheme);
   const [muted, setMuted] = useState(() => read('muted') === '1');
   const [draft, setDraft] = useState(false);
@@ -54,7 +52,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     mq.addEventListener('change', on); return () => mq.removeEventListener('change', on);
   }, []);
 
-  const setLang = useCallback((l: Lang) => { write('lang', l); setLangState(l); sound.play('home'); }, []);
+  const setLang = useCallback((l: Lang) => { write('lang', l); navigate(localize(path, l) + loc.hash, { preventScrollReset: true }); sound.play('home'); }, [navigate, path, loc.hash]);
   const toggleLang = useCallback(() => setLang(lang === 'en' ? 'ar' : 'en'), [lang, setLang]);
   const toggleTheme = useCallback(() => {
     setTheme(th => { const n = th === 'dark' ? 'light' : 'dark'; write('theme', n); return n; });

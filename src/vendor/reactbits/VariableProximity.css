@@ -1,9 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&display=swap');
-
-.variable-proximity {
-  font-family: 'Roboto Flex', sans-serif;
-}
-
+/* Changed from the original: no Google Fonts import, the label uses the site's own Geist. */
 .sr-only {
   position: absolute;
   width: 1px;

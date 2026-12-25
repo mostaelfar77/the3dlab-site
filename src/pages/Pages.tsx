@@ -258,9 +258,9 @@ export function Work() {
     <PageHero title={p.title} lead={p.lead} mood="smug" />
     <section className="section" data-kubo="filament">
       <div className="wrap">
-        <div className="work-filters" role="tablist">
+        <div className="work-filters" role="group" aria-label={p.title}>
           {(['all', 'student', 'personal', 'business'] as const).map(k => (
-            <button key={k} role="tab" aria-selected={f === k} className={`fil-tab${f === k ? ' is-on' : ''}`} onClick={() => setF(k)}>{p.filters[k]}</button>
+            <button key={k} aria-pressed={f === k} className={`fil-tab${f === k ? ' is-on' : ''}`} onClick={() => setF(k)}>{p.filters[k]}</button>
           ))}
         </div>
         <div className="work-grid">

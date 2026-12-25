@@ -20,7 +20,7 @@ export function Hero() {
     const el = root.current; if (!el || !loaded) return;
     const q = gsap.utils.selector(el);
     if (!reducedMotion()) {
-      gsap.fromTo(q('.hero-fade'), { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: 'expo.out', stagger: 0.08, delay: 0.55 });
+      gsap.fromTo(q('.hero-fade'), { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: 'expo.out', stagger: 0.06, delay: 0.1 });
       gsap.fromTo(q('.hero-stage'), { scale: 0.86, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.4, ease: 'expo.out', delay: 0.2 });
       gsap.fromTo(q('.hero-dimline'), { scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: 'expo.inOut', delay: 0.9, stagger: 0.1 });
       // Desktop only: on scroll the stage drifts and shrinks toward the corner, where Kubo takes over.

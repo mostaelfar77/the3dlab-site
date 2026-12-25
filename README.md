@@ -16,5 +16,11 @@ npm run build    # production build into dist/
 ```
 Vercel builds it on every push (framework: Vite, output: `dist`).
 
+## Search and sharing
+- English lives at `/`, Arabic at `/ar`. The build (`scripts/prerender.mjs`) writes a finished HTML file for every page in both languages, a real 404 page and the sitemap.
+- Titles, descriptions and share images per page are in `src/lib/seo.ts`; the images are in `public/og/`.
+- New page: add the route in `src/App.tsx` and an entry in `src/lib/seo.ts`.
+- Visits are counted with Vercel Web Analytics. Taps that open WhatsApp show up as views of `/go/whatsapp/<page>`.
+
 ## Easter eggs
 Type `kubo`. Click Kubo 7 times. ↑↑↓↓←→←→BA. Press `?`.

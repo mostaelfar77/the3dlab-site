@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 import { StoreProvider, useStore } from './lib/store';
 import { LoadedCtx } from './lib/loaded';
+import { usePath } from './lib/route';
+import { applySeo } from './lib/seo';
 import { initScroll, ScrollTrigger } from './lib/scroll';
 import { TransitionProvider } from './components/Transition';
 import { Loader } from './components/Loader';
@@ -15,22 +17,15 @@ import { Home, Students, Individuals, Business, Collectors, Work, Lab, Quote, Re
 
 function Shell() {
   const [loaded, setLoaded] = useState(false);
-  const loc = useLocation();
+  const path = usePath();
   const done = useCallback(() => setLoaded(true), []);
-  const { t, lang } = useStore();
-  // Each page gets its own browser-tab title (it was the same everywhere)
-  useEffect(() => {
-    const keys: Record<string, keyof typeof t.nav> = {
-      '/students': 'students', '/individuals': 'individuals', '/business': 'business', '/shop': 'collectors',
-      '/collectors': 'collectors', '/work': 'work', '/lab': 'lab', '/quote': 'quote',
-    };
-    const k = keys[loc.pathname];
-    document.title = k ? `${t.nav[k]} | The3DLab` : t.meta.title;
-  }, [loc.pathname, lang, t]);
+  const { lang } = useStore();
+  // Title, description, share tags and canonical follow the page (the build writes the same ones into the HTML)
+  useEffect(() => { applySeo(path, lang); }, [path, lang]);
   useEffect(() => { initScroll(); }, []);
-  useEffect(() => { const id = setTimeout(() => ScrollTrigger.refresh(), 300); return () => clearTimeout(id); }, [loc.pathname, loaded]);
+  useEffect(() => { const id = setTimeout(() => ScrollTrigger.refresh(), 300); return () => clearTimeout(id); }, [path, loaded]);
   const page = (
-    <Routes>
+    <Routes location={path}>
       <Route path="/" element={<Home />} />
       <Route path="/students" element={<Students />} />
       <Route path="/individuals" element={<Individuals />} />
@@ -49,7 +44,7 @@ function Shell() {
       <TransitionProvider>
         <Background />
         <Header />
-        <main id="main" key={loc.pathname}>
+        <main id="main" key={path}>
           {page}
         </main>
         <Footer />

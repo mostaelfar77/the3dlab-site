@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { useLocation } from 'react-router-dom';
 import { useStore } from '../lib/store';
+import { localize, usePath } from '../lib/route';
 import { gsap, stopScroll, startScroll } from '../lib/scroll';
 import { sound } from '../lib/sound';
 import { Logo } from './Logo';
@@ -16,8 +16,8 @@ const NAV = [
 ] as const;
 
 export function Header() {
-  const { t, toggleLang, theme, toggleTheme, muted, toggleMute } = useStore();
-  const loc = useLocation();
+  const { t, lang, toggleLang, theme, toggleTheme, muted, toggleMute } = useStore();
+  const path = usePath();
   const go = useGo();
   const [hidden, setHidden] = useState(false);
   const [solid, setSolid] = useState(false);
@@ -34,7 +34,7 @@ export function Header() {
     };
     addEventListener('scroll', on, { passive: true }); return () => removeEventListener('scroll', on);
   }, []);
-  useEffect(() => { setOpen(false); }, [loc.pathname]);
+  useEffect(() => { setOpen(false); }, [path]);
 
   useEffect(() => {
     const el = menu.current; if (!el) return;
@@ -67,7 +67,7 @@ export function Header() {
           <TLink to="/" className="hdr-logo" aria-label="The3DLab" data-cursor-label={t.nav.home}><Logo height={30} /></TLink>
           <nav className="hdr-nav" aria-label="Main">
             {NAV.map(([to, k]) => (
-              <TLink key={to} to={to} className={`hdr-link${loc.pathname === to ? ' is-active' : ''}`} aria-current={loc.pathname === to ? 'page' : undefined}>
+              <TLink key={to} to={to} className={`hdr-link${path === to ? ' is-active' : ''}`} aria-current={path === to ? 'page' : undefined}>
                 {t.nav[k]}
                 <svg className="hdr-curl" viewBox="0 0 40 10" aria-hidden="true"><path d="M2 6 C 12 9, 22 1, 30 5 S 38 6, 38 3" fill="none" stroke="var(--orange)" strokeWidth="2" strokeLinecap="round" pathLength={1} /></svg>
               </TLink>
@@ -96,7 +96,7 @@ export function Header() {
           <nav className="mm-nav">
             {[['/', 'home'] as const, ...NAV, ['/quote', 'quote'] as const].map(([to, k], i) => (
               <span className="mm-row" key={to}>
-                <a href={to} className="mm-link" onClick={e => { e.preventDefault(); setOpen(false); setTimeout(() => go(to), 380); }}>
+                <a href={localize(to, lang)} className="mm-link" onClick={e => { e.preventDefault(); setOpen(false); setTimeout(() => go(to), 380); }}>
                   <span className="mm-n ltr">{String(i).padStart(2, '0')}</span>{t.nav[k]}
                 </a>
               </span>

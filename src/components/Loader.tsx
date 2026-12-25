@@ -17,11 +17,13 @@ export function Loader({ onDone }: { onDone: () => void }) {
     const el = root.current!;
     let seen = false;
     try { seen = sessionStorage.getItem('loaded') === '1'; } catch { /* no storage */ }
-    const minMs = reducedMotion() ? 300 : seen ? 900 : 1900;
-    const ready = Promise.all([
+    // Short on purpose: people come to send a file, not to watch a loader.
+    const minMs = reducedMotion() || seen ? 120 : 420;
+    // Never hold the page more than 2.5 s for slow fonts or images.
+    const ready = Promise.race([new Promise<void>(r => setTimeout(r, 2500)), Promise.all([
       document.fonts?.ready ?? Promise.resolve(),
       new Promise<void>(r => (document.readyState === 'complete' ? r() : addEventListener('load', () => r(), { once: true }))),
-    ]);
+    ])]);
     const start = performance.now();
     const state = { p: 0 };
     let real = 0.15;
@@ -38,7 +40,7 @@ export function Loader({ onDone }: { onDone: () => void }) {
       const elapsed = performance.now() - start;
       const timeP = Math.min(1, elapsed / minMs);
       const target = Math.min(timeP, real);
-      state.p += (target - state.p) * 0.12;
+      state.p += (target - state.p) * 0.28;
       if (target === 1 && state.p > 0.995) state.p = 1;
       const p = state.p;
       // body prints bottom-up over 0..0.8, top face 0.8..0.9, curl 0.9..1
@@ -59,10 +61,10 @@ export function Loader({ onDone }: { onDone: () => void }) {
       setAwake(true);
       sound.play('done');
       const bars = el.querySelectorAll('.ld-bar');
-      const tl = gsap.timeline({ delay: reducedMotion() ? 0 : 0.55, onComplete: onDone });
+      const tl = gsap.timeline({ delay: reducedMotion() ? 0 : 0.08, onComplete: onDone });
       if (reducedMotion()) { tl.to(el, { opacity: 0, duration: 0.2 }); return; }
-      tl.to(el.querySelector('.ld-stage'), { y: -40, opacity: 0, duration: 0.5, ease: 'power3.in' })
-        .to(bars, { scaleY: 0, duration: 0.7, ease: 'expo.inOut', stagger: { each: 0.035, from: 'end' } }, '-=0.15')
+      tl.to(el.querySelector('.ld-stage'), { y: -40, opacity: 0, duration: 0.2, ease: 'power3.in' })
+        .to(bars, { scaleY: 0, duration: 0.4, ease: 'expo.inOut', stagger: { each: 0.012, from: 'end' } }, '-=0.15')
         .set(el, { pointerEvents: 'none' });
     }
     return () => cancelAnimationFrame(raf);

@@ -12,9 +12,13 @@ import '@fontsource/ibm-plex-sans-arabic/600.css';
 import '@fontsource/ibm-plex-sans-arabic/700.css';
 import './styles/global.css';
 import App from './App';
+import { initAnalytics } from './lib/analytics';
+
+initAnalytics();
 
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
+// The HTML arrives pre-built (scripts/prerender.mjs) for search engines and link previews; React then takes over #root.
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <Router>

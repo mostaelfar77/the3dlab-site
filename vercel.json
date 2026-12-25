@@ -1,6 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "rewrites": [{ "source": "/((?!assets/|email/|favicon\\.svg|og\\.png|robots\\.txt|sitemap\\.xml).*)", "destination": "/index.html" }],
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/collectors", "destination": "/shop", "permanent": true },
+    { "source": "/ar/collectors", "destination": "/ar/shop", "permanent": true },
+    { "source": "/:path*", "has": [{ "type": "host", "value": "the3dlab-rust.vercel.app" }], "destination": "https://www.the3dlabeg.com/:path*", "permanent": true }
+  ],
   "headers": [
     { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
   ]

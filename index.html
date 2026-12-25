@@ -3,17 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>The3DLab | Precision, printed. 3D printing in New Cairo</title>
-    <meta name="description" content="A 3D printing lab in New Cairo. Graduation projects, prototypes, gifts and parts, printed to ±0.1 mm in PLA, PETG, TPU, ABS and ASA, up to four colours. Send your file on WhatsApp." />
+    <!--seo-->
     <meta name="theme-color" content="#070C1F" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="The3DLab | Precision, printed." />
-    <meta property="og:description" content="3D printing in New Cairo. Send your file on WhatsApp, get a price, a print time and a pickup date." />
-    <meta property="og:image" content="https://www.the3dlabeg.com/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:url" content="https://www.the3dlabeg.com/" />
     <meta property="og:site_name" content="The3DLab" />
     <meta name="twitter:card" content="summary_large_image" />
     <script>
@@ -22,17 +17,23 @@
         try {
           var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
           document.documentElement.dataset.theme = t;
-          var q = new URLSearchParams(location.search).get('lang');
-          var l = q || localStorage.getItem('lang') || ((navigator.languages || [navigator.language]).some(function (x) { return /^ar\b/i.test(x); }) ? 'ar' : 'en');
-          if (l === 'ar') { document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl'; }
+          // Language lives in the address (/ English, /ar Arabic). A saved choice, then the device language, picks it on English links.
+          var p = location.pathname, ar = /^\/ar(\/|$)/.test(p), s = new URLSearchParams(location.search), q = s.get('lang'), saved = localStorage.getItem('lang');
+          var want = q || saved || ((navigator.languages || [navigator.language]).some(function (x) { return /^ar\b/i.test(x); }) ? 'ar' : 'en');
+          if (q === 'ar' || q === 'en') localStorage.setItem('lang', q);
+          s.delete('lang');
+          var rest = (s.toString() ? '?' + s : '') + location.hash;
+          if (!ar && want === 'ar') location.replace('/ar' + (p === '/' ? '' : p) + rest);
+          else if (ar && q === 'en') location.replace((p.replace(/^\/ar/, '') || '/') + rest);
         } catch (e) {}
       })();
     </script>
     <style>html,body{background:#070C1F}[data-theme="light"] body{background:#F4F6FA}</style>
+    <!--head-->
   </head>
   <body>
-    <div id="root"></div>
-    <noscript>The3DLab: 3D printing in New Cairo. WhatsApp +20 120 250 4666 · Instagram @the3dlab.eg</noscript>
+    <div id="root"><!--app--></div>
+    <noscript><style>.loader{display:none}[data-reveal]{opacity:1;transform:none}.hero-title{opacity:1!important}</style></noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

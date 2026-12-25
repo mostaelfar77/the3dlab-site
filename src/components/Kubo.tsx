@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { useLocation } from 'react-router-dom';
 import { useStore } from '../lib/store';
+import { usePath } from '../lib/route';
 import { kubo, type Mood } from '../lib/kubo';
 import { gsap } from '../lib/scroll';
 import { sound } from '../lib/sound';
@@ -35,7 +35,7 @@ function Face({ mood }: { mood: Mood }) {
 
 export function Kubo() {
   const { t, kuboHidden, setKuboHidden, lang } = useStore();
-  const loc = useLocation();
+  const path = usePath();
   const go = useGo();
   const root = useRef<HTMLDivElement>(null);
   const body = useRef<HTMLDivElement>(null);
@@ -57,7 +57,7 @@ export function Kubo() {
     check(); addEventListener('scroll', check, { passive: true });
     const id = setInterval(check, 800);
     return () => { removeEventListener('scroll', check); clearInterval(id); };
-  }, [loc.pathname]);
+  }, [path]);
 
   // On phones Kubo sits over the bottom corner of the page. He steps aside while someone types,
   // or while a form or a grid of cards passes behind him, so he never hides a field or a product.
@@ -76,7 +76,7 @@ export function Kubo() {
     check();
     addEventListener('scroll', soon, { passive: true }); addEventListener('focusin', soon); addEventListener('focusout', () => setTimeout(soon, 50));
     return () => { removeEventListener('scroll', soon); removeEventListener('focusin', soon); cancelAnimationFrame(raf); };
-  }, [loc.pathname]);
+  }, [path]);
 
   useEffect(() => {
     const el = body.current; if (!el) return;
@@ -156,7 +156,7 @@ export function Kubo() {
     els.forEach(e => io.observe(e));
     return () => io.disconnect();
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [loc.pathname, lang, t]);
+  }, [path, lang, t]);
 
   // Typing "kubo" anywhere
   useEffect(() => {

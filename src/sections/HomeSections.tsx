@@ -181,9 +181,9 @@ export function Filament() {
       <div className="wrap fil-grid">
         <div>
           <SectionHead title={t.filament.title} lead={t.filament.lead} />
-          <div className="fil-tabs" role="tablist" aria-label="Materials">
+          <div className="fil-tabs" role="group" aria-label={t.quote.material}>
             {SITE.materials.map(k => (
-              <button key={k} role="tab" aria-selected={k === mat} className={`fil-tab${k === mat ? ' is-on' : ''}`} onClick={() => pick(k)}>{k}</button>
+              <button key={k} aria-pressed={k === mat} className={`fil-tab${k === mat ? ' is-on' : ''}`} onClick={() => pick(k)}>{k}</button>
             ))}
           </div>
           <div className="fil-card" key={mat}>

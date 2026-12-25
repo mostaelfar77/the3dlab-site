@@ -49,7 +49,7 @@ export const strings = {
       props: { stiff: 'Stiffness', heat: 'Heat resistance', flex: 'Flexibility', outdoor: 'Outdoor / UV' },
       materials: {
         PLA: { name: 'PLA', d: 'The everyday material. Crisp detail, wide colour range, easy on budget. Softens around 55°C: keep it out of hot cars.', best: 'Models, prototypes, gifts, architecture' },
-        PETG: { name: 'PETG', d: 'Tougher and more heat-resistant than PLA, slightly flexible, food-container friendly. The engineering default.', best: 'Enclosures, brackets, functional parts' },
+        PETG: { name: 'PETG', d: 'Tougher and more heat-resistant than PLA, slightly flexible. The engineering default.', best: 'Enclosures, brackets, functional parts' },
         TPU: { name: 'TPU', d: 'Rubber-like. Bends, squashes and springs back. Grips and absorbs shock.', best: 'Phone cases, seals, feet, grips' },
         ABS: { name: 'ABS', d: 'Tough and heat-resistant to around 100°C. Can be smoothed and sanded.', best: 'Car interior parts, housings' },
         ASA: { name: 'ASA', d: 'ABS that survives the sun: UV-stable for outdoor use.', best: 'Outdoor fittings, signage, car exteriors' },
