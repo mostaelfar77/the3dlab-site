@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from '../lib/scroll';
-import { finePointer, reducedMotion } from '../lib/device';
+import { finePointer, lite, reducedMotion } from '../lib/device';
 import { sound } from '../lib/sound';
 import './Cursor.css';
 
@@ -13,7 +13,7 @@ export function Cursor() {
   const dim = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!finePointer) return;
+    if (!finePointer || lite) return;
     document.documentElement.classList.add('has-cursor');
     const d = dot.current!, r = ring.current!, lb = label.current!, dm = dim.current!;
     const fast = reducedMotion() ? 0.01 : 0.12;
@@ -79,7 +79,7 @@ export function Cursor() {
     };
   }, []);
 
-  if (!finePointer) return null;
+  if (!finePointer || lite) return null;
   return (
     <div className="cursor" aria-hidden="true">
       <div className="c-ring" ref={ring}><span className="c-label" ref={label} /></div>

@@ -124,7 +124,7 @@ html[lang="ar"] .lead { line-height: 1.75; }
 
 /* Reveal helpers (JS adds data-in, an attribute React never rewrites) */
 [data-reveal] { opacity: 0; transform: translateY(24px); }
-[data-reveal][data-in] { opacity: 1; transform: none; transition: opacity .9s var(--ease-out), transform .9s var(--ease-out); }
+[data-reveal][data-in] { opacity: 1; transform: none; transition: opacity .5s var(--ease-out), transform .5s var(--ease-out); }
 
 /* Draft mode (easter egg) */
 html.draft { --bg: #0B2A6B; --surface: #0E3380; --surface-2: #0E3380; --ink: #CFE3FF; --ink-muted: #8DB6F0; --line: #3E6FC4; --line-strong: #8DB6F0; --orange: transparent; --yellow: transparent; --orange-ink: #CFE3FF; --on-accent: #CFE3FF; --navy: #0B2A6B; }

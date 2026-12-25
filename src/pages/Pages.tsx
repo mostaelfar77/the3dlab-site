@@ -18,7 +18,7 @@ function PageHero({ title, lead, mood = 'idle', children }: { title: string; lea
     <section className="ph" data-kubo="hi">
       <div className="wrap ph-grid">
         <div className="ph-copy">
-          <Kinetic as="h1" text={title} className="display-xl" immediate delay={0.25} />
+          <Kinetic as="h1" text={title} className="display-xl" immediate delay={0.05} />
           <p className="lead" data-reveal="350">{lead}</p>
           <div className="ph-ctas" data-reveal="450">{children ?? <><WhatsAppButton /><LinkButton to="/quote">{t.ui.getPrice}</LinkButton></>}</div>
         </div>
@@ -306,7 +306,7 @@ export function Quote() {
   const { t, lang } = useStore();
   useReveal([lang]);
   return (<>
-    <section className="ph ph-tight"><div className="wrap"><Kinetic as="h1" text={t.quote.title} className="display-xl" immediate delay={0.25} /><p className="lead" data-reveal="300">{t.quote.lead}</p></div></section>
+    <section className="ph ph-tight"><div className="wrap"><Kinetic as="h1" text={t.quote.title} className="display-xl" immediate delay={0.05} /><p className="lead" data-reveal="300">{t.quote.lead}</p></div></section>
     <section className="section" style={{ paddingTop: 0 }} data-kubo="faq" data-kubo-mood="focus"><div className="wrap qb"><div className="qb-side"><IsoCube size={200} mood="focus" /><p className="small">{t.quote.license}</p></div><QuoteForm /></div></section>
     <Steps />
   </>);

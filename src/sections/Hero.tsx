@@ -2,11 +2,12 @@ import { lazy, useEffect, useRef } from 'react';
 import { useStore } from '../lib/store';
 import { useLoaded } from '../lib/loaded';
 import { gsap, ScrollTrigger } from '../lib/scroll';
-import { reducedMotion, isTouch } from '../lib/device';
+import { reducedMotion, isTouch, lite } from '../lib/device';
 import { Kinetic } from '../components/Kinetic';
 import { WhatsAppButton, LinkButton } from '../components/Buttons';
 import { Lazy3D } from '../components/Lazy3D';
 import { IsoCube } from '../components/IsoCube';
+import { DrawnCube } from '../components/DrawnCube';
 import './Hero.css';
 
 const HeroCube = lazy(() => import('../three/HeroCube'));
@@ -19,20 +20,13 @@ export function Hero() {
   useEffect(() => {
     const el = root.current; if (!el || !loaded) return;
     const q = gsap.utils.selector(el);
+    // The cube stays put and scrolls away with the page; it must never fade with scroll (it got stuck invisible).
     if (!reducedMotion()) {
-      gsap.fromTo(q('.hero-fade'), { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: 'expo.out', stagger: 0.06, delay: 0.1 });
-      gsap.fromTo(q('.hero-stage'), { scale: 0.86, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.4, ease: 'expo.out', delay: 0.2 });
+      gsap.fromTo(q('.hero-fade'), { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: 'expo.out', stagger: 0.05, delay: 0.1 });
+      gsap.fromTo(q('.hero-stage'), { scale: 0.86, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.8, ease: 'expo.out', delay: 0.05 });
       gsap.fromTo(q('.hero-dimline'), { scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: 'expo.inOut', delay: 0.9, stagger: 0.1 });
-      // Desktop only: on scroll the stage drifts and shrinks toward the corner, where Kubo takes over.
-      // On touch screens the cube sits at the top of the page, so it just scrolls away normally.
-      if (isTouch) return;
-      const st = gsap.to(q('.hero-stage'), {
-        scale: 0.55, xPercent: lang === 'ar' ? -40 : 40, yPercent: 30, opacity: 0, ease: 'none',
-        scrollTrigger: { trigger: el, start: 'top top', end: 'bottom 30%', scrub: true },
-      });
-      return () => { st.scrollTrigger?.kill(); st.kill(); };
     } else gsap.set(q('.hero-fade, .hero-stage'), { opacity: 1 });
-  }, [loaded, lang]);
+  }, [loaded]);
   useEffect(() => { ScrollTrigger.refresh(); }, [lang]);
 
   return (
@@ -51,11 +45,13 @@ export function Hero() {
             <span className="hero-dim hero-dim-x"><span className="hero-dimline" /><b className="ltr">64.0 mm</b></span>
             <span className="hero-dim hero-dim-y"><span className="hero-dimline" /><b className="ltr">64.0 mm</b></span>
           </div>
-          <Lazy3D className="hero-canvas" fallback={<div className="hero-fallback"><IsoCube size={320} mood={loaded ? 'idle' : 'sleep'} /></div>}>
-            <HeroCube awake={loaded} />
-          </Lazy3D>
+          {lite
+            ? <DrawnCube awake={loaded} />
+            : loaded
+              ? <Lazy3D className="hero-canvas" fallback={<div className="hero-fallback"><IsoCube size={320} mood="idle" /></div>}><HeroCube awake /></Lazy3D>
+              : <div className="hero-fallback"><IsoCube size={320} mood="sleep" /></div>}
           <span className="hero-shadow" aria-hidden="true" />
-          <span className="hero-grab small hero-fade">{isTouch ? t.hero.tap : t.hero.grab}</span>
+          <span className="hero-grab small hero-fade">{isTouch || lite ? t.hero.tap : t.hero.grab}</span>
         </div>
       </div>
       <div className="wrap hero-foot hero-fade">

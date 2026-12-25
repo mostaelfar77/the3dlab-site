@@ -1,15 +1,15 @@
 import Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { finePointer, reducedMotion } from './device';
+import { finePointer, lite, reducedMotion } from './device';
 
 gsap.registerPlugin(ScrollTrigger);
 
 let lenis: Lenis | null = null;
 
-// Smooth scroll on desktop only. Phones and tablets keep native momentum scrolling.
+// Smooth scroll on fast desktops only. Phones, tablets and older laptops keep native momentum scrolling.
 export function initScroll() {
-  if (lenis || !finePointer || reducedMotion()) return null;
+  if (lenis || lite || !finePointer || reducedMotion()) return null;
   lenis = new Lenis({ duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), wheelMultiplier: 1 });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(time => lenis?.raf(time * 1000));

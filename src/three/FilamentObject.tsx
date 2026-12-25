@@ -4,7 +4,7 @@ import { Scene } from './Scene';
 import { PresentationControls } from '@react-three/drei';
 import * as THREE from 'three';
 import { gearShape, BRAND } from './common';
-import { isTouch } from '../lib/device';
+import { isTouch, lite } from '../lib/device';
 import { useStore } from '../lib/store';
 import { sound } from '../lib/sound';
 
@@ -26,9 +26,9 @@ function Gear({ colors, finish, draft }: { colors: string[]; finish: Finish; dra
     const g = new THREE.ExtrudeGeometry(gearShape(16, 1, 0.14, 0.26), { depth: LH * 0.85, bevelEnabled: false, curveSegments: 10 });
     g.rotateX(-Math.PI / 2); return g;
   }, []);
-  const mat = useMemo(() => new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: 0.4 }), []);
+  const mat = useMemo(() => (lite ? new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.4 }) : new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: 0.4 })), []);
   useEffect(() => {
-    mat.roughness = finish.roughness; mat.clearcoat = finish.clearcoat;
+    mat.roughness = finish.roughness; if (mat instanceof THREE.MeshPhysicalMaterial) mat.clearcoat = finish.clearcoat;
     mat.wireframe = draft; mat.needsUpdate = true;
   }, [finish, draft, mat]);
   useEffect(() => {

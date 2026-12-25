@@ -42,16 +42,16 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
     const tl = gsap.timeline({ onComplete: done });
     tl.set(el, { visibility: 'visible' })
       .set(bars, { transformOrigin: '50% 100%', scaleY: 0 })
-      .to(bars, { scaleY: 1.02, duration: 0.42, ease: 'power3.inOut', stagger: { each: 0.028, from: 'end' } })
-      .fromTo(cube, { xPercent: rtl ? 260 : -260, rotate: 0, opacity: 1 }, { xPercent: 0, rotate: rtl ? -360 : 360, duration: 0.55, ease: 'power2.out', onStart: () => sound.play('tumble') }, 0.1)
+      .to(bars, { scaleY: 1.02, duration: 0.24, ease: 'power3.inOut', stagger: { each: 0.01, from: 'end' } })
+      .fromTo(cube, { xPercent: rtl ? 260 : -260, rotate: 0, opacity: 1 }, { xPercent: 0, rotate: rtl ? -360 : 360, duration: 0.3, ease: 'power2.out', onStart: () => sound.play('tumble') }, 0.04)
       .add(() => {
         navigate(localize(path || '/', lang));
         scrollTo(0, true);
         requestAnimationFrame(() => { ScrollTrigger.refresh(); if (hash) setTimeout(() => scrollTo('#' + hash), 400); });
       })
-      .set(bars, { transformOrigin: '50% 0%' }, '+=0.12')
-      .to(cube, { xPercent: rtl ? -260 : 260, rotate: rtl ? -720 : 720, opacity: 0, duration: 0.55, ease: 'power2.in' })
-      .to(bars, { scaleY: 0, duration: 0.5, ease: 'power3.inOut', stagger: { each: 0.028, from: 'start' } }, '<0.05')
+      .set(bars, { transformOrigin: '50% 0%' }, '+=0.03')
+      .to(cube, { xPercent: rtl ? -260 : 260, rotate: rtl ? -720 : 720, opacity: 0, duration: 0.28, ease: 'power2.in' })
+      .to(bars, { scaleY: 0, duration: 0.28, ease: 'power3.inOut', stagger: { each: 0.01, from: 'start' } }, '<0.05')
       .set(el, { visibility: 'hidden' });
   }, [current, lang, navigate]);
 

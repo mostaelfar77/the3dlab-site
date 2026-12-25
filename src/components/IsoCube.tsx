@@ -46,8 +46,8 @@ function Eyes({ mood, look = [0, 0] }: { mood: Mood; look?: [number, number] }) 
     default:
       return (<g>
         <rect x="16" y="22" width="26" height="44" rx="13" fill={W} /><rect x="56" y="22" width="26" height="44" rx="13" fill={W} />
-        <circle cx={29 + px} cy={44 + py} r="9.5" fill={NAVY} /><circle cx={69 + px} cy={44 + py} r="9.5" fill={NAVY} />
-        <circle cx={32 + px} cy={40 + py} r="3" fill={W} /><circle cx={72 + px} cy={40 + py} r="3" fill={W} />
+        <g className="iso-pupils"><circle cx={29 + px} cy={44 + py} r="9.5" fill={NAVY} /><circle cx={69 + px} cy={44 + py} r="9.5" fill={NAVY} />
+        <circle cx={32 + px} cy={40 + py} r="3" fill={W} /><circle cx={72 + px} cy={40 + py} r="3" fill={W} /></g>
       </g>);
   }
 }

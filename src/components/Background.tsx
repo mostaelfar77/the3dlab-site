@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { finePointer, reducedMotion, lowPower } from '../lib/device';
+import { finePointer, reducedMotion, lowPower, lite } from '../lib/device';
 
 // An isometric dot grid that warps toward the cursor like heat shimmer above a nozzle.
 // Performance: the grid is drawn once into a cached image; each frame only repaints the
@@ -36,7 +36,7 @@ export function Background() {
     };
     const blit = () => { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(base, 0, 0); };
     const resize = () => {
-      ratio = Math.min(devicePixelRatio || 1, 2); w = innerWidth; h = innerHeight;
+      ratio = lite ? 1 : Math.min(devicePixelRatio || 1, 2); w = innerWidth; h = innerHeight;
       cv.width = Math.round(w * ratio); cv.height = Math.round(h * ratio);
       cv.style.width = w + 'px'; cv.style.height = h + 'px';
       paintBase();
@@ -73,7 +73,7 @@ export function Background() {
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
     resize();
     addEventListener('resize', resize);
-    const animate = finePointer && !reducedMotion();
+    const animate = finePointer && !lite && !reducedMotion();
     if (animate) addEventListener('pointermove', onMove, { passive: true });
     return () => {
       cancelAnimationFrame(raf); mo.disconnect();

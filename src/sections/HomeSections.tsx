@@ -1,7 +1,7 @@
 import { lazy, useEffect, useRef, useState } from 'react';
 import { useStore } from '../lib/store';
 import { ScrollTrigger, gsap } from '../lib/scroll';
-import { finePointer, isPhone, reducedMotion } from '../lib/device';
+import { finePointer, isPhone, lite, reducedMotion } from '../lib/device';
 import { sound } from '../lib/sound';
 import { kubo } from '../lib/kubo';
 import { SITE } from '../config';
@@ -24,6 +24,10 @@ export function Season() {
   const track = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (reducedMotion()) return;
+    if (lite) { // one steady slide the graphics chip does by itself
+      const a = track.current!.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${dir === 'rtl' ? 50 : -50}%)` }], { duration: 48000, iterations: Infinity });
+      return () => a.cancel();
+    }
     const el = track.current!; let x = 0, v = 0, last = scrollY, raf = 0, on = false;
     const io = new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on && !raf) raf = requestAnimationFrame(loop); });
     io.observe(el.parentElement!);

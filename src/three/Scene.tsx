@@ -2,7 +2,7 @@ import { useContext, useEffect, useState, type ReactNode } from 'react';
 import { Canvas, useThree, type CameraProps, type RootState } from '@react-three/fiber';
 import { PerformanceMonitor } from '@react-three/drei';
 import { ActiveCtx } from '../components/Lazy3D';
-import { dpr, lowPower } from '../lib/device';
+import { dpr, lite, lowPower } from '../lib/device';
 
 // On low-power devices the scene is redrawn 30 times a second instead of 60: half the GPU work,
 // still smooth for slow floating motion.
@@ -39,7 +39,7 @@ export function Scene({ children, camera, onCreated }: { children: ReactNode; ca
       }}
     >
       {low && <Throttle fps={30} on={active} />}
-      <PerformanceMonitor flipflops={3} onDecline={() => setRatio(1)} onIncline={() => setRatio(dpr())} onFallback={() => setRatio(1)} />
+      {!lite && <PerformanceMonitor flipflops={3} onDecline={() => setRatio(1)} onIncline={() => setRatio(dpr())} onFallback={() => setRatio(1)} />}
       {children}
     </Canvas>
   );

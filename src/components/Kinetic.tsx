@@ -15,7 +15,7 @@ export function Kinetic({ text, as = 'h2', className = '', delay = 0, immediate 
     const words = el.querySelectorAll<HTMLElement>('.kw-i');
     if (reducedMotion()) { gsap.set(words, { yPercent: 0, opacity: 1 }); return; }
     gsap.set(words, { yPercent: 115, rotate: lang === 'ar' ? 0 : 4, opacity: 1 });
-    const play = () => gsap.to(words, { yPercent: 0, rotate: 0, duration: 1.1, ease: 'expo.out', stagger, delay });
+    const play = () => gsap.to(words, { yPercent: 0, rotate: 0, duration: 0.7, ease: 'expo.out', stagger, delay });
     if (immediate) { const tw = play(); return () => { tw.kill(); }; }
     const st = ScrollTrigger.create({ trigger: el, start: 'top 88%', once: true, onEnter: play });
     return () => st.kill();
@@ -37,7 +37,7 @@ export function useReveal(deps: unknown[] = []) {
     if (reducedMotion()) { els.forEach(e => e.setAttribute('data-in', '')); return; }
     const io = new IntersectionObserver(entries => entries.forEach(en => {
       if (en.isIntersecting) {
-        const d = Number((en.target as HTMLElement).dataset.reveal || 0);
+        const d = Number((en.target as HTMLElement).dataset.reveal || 0) * 0.5;
         setTimeout(() => en.target.setAttribute('data-in', ''), d);
         io.unobserve(en.target);
       }
