@@ -10,18 +10,26 @@ export function DrawnCube({ awake }: { awake: boolean }) {
   const root = useRef<HTMLButtonElement>(null);
   const cube = useRef<HTMLSpanElement>(null);
   useEffect(() => {
-    let raf = 0, x = 0, y = 0;
+    const el = root.current!;
+    let raf = 0, x = 0, y = 0, seen = true, blink = 0;
+    // Everything rests while the cube is off screen.
+    const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; el.classList.toggle('is-resting', !seen); });
+    io.observe(el);
+    const timer = setInterval(() => {
+      if (!seen || document.hidden || reducedMotion()) return;
+      el.classList.add('is-blink'); blink = window.setTimeout(() => el.classList.remove('is-blink'), 130);
+    }, 4200);
     const apply = () => {
       raf = 0;
-      root.current?.style.setProperty('--px', `${(x * 6).toFixed(1)}px`);
-      root.current?.style.setProperty('--py', `${(y * 7).toFixed(1)}px`);
+      el.style.setProperty('--px', `${(x * 6).toFixed(1)}px`);
+      el.style.setProperty('--py', `${(y * 7).toFixed(1)}px`);
     };
     const on = (e: PointerEvent) => {
       x = (e.clientX / innerWidth) * 2 - 1; y = (e.clientY / innerHeight) * 2 - 1;
-      if (!raf) raf = requestAnimationFrame(apply);
+      if (seen && !raf) raf = requestAnimationFrame(apply);
     };
     addEventListener('pointermove', on, { passive: true });
-    return () => { removeEventListener('pointermove', on); cancelAnimationFrame(raf); };
+    return () => { io.disconnect(); clearInterval(timer); clearTimeout(blink); removeEventListener('pointermove', on); cancelAnimationFrame(raf); };
   }, []);
   const hop = () => {
     sound.play('tumble');

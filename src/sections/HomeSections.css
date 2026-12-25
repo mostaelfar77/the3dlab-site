@@ -142,3 +142,6 @@ html[dir="rtl"] .steps-line { transform-origin: right; }
   .bs-stats { position: static; inset: auto; width: 100%; }
   .bs-rail { display: none; }
 }
+
+/* Older devices: a soft-edged mask over a live 3D canvas is redrawn every frame, so skip it. */
+html.lite .bs-canvas { -webkit-mask-image: none; mask-image: none; }

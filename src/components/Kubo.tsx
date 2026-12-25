@@ -4,7 +4,7 @@ import { usePath } from '../lib/route';
 import { kubo, type Mood } from '../lib/kubo';
 import { gsap } from '../lib/scroll';
 import { sound } from '../lib/sound';
-import { reducedMotion, isPhone, isTouch } from '../lib/device';
+import { reducedMotion, isPhone, isTouch, lite } from '../lib/device';
 import { useGo } from './Transition';
 import { IsoCube } from './IsoCube';
 import './Kubo.css';
@@ -106,6 +106,7 @@ export function Kubo() {
 
   // Pupils follow the pointer: written straight to CSS variables once per frame, no React re-render.
   useEffect(() => {
+    if (lite) return;
     let raf = 0, px = 0, py = 0;
     const on = (e: PointerEvent) => { px = e.clientX; py = e.clientY; if (!raf) raf = requestAnimationFrame(apply); };
     const apply = () => {

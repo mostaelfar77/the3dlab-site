@@ -25,7 +25,7 @@ function next(since: number) {
   const job = jobs[0];
   if (!job) { running = false; return; }
   const quiet = performance.now() - lastScroll > 140;
-  if (!quiet && performance.now() - since < 900) { setTimeout(next, 60, since); return; }
+  if (!quiet && performance.now() - since < (lite ? 1600 : 900)) { setTimeout(next, 60, since); return; }
   jobs.shift(); job();
   setTimeout(() => next(performance.now()), 180);
 }

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import Magnet from '../vendor/reactbits/Magnet';
-import { finePointer } from '../lib/device';
+import { finePointer, lite } from '../lib/device';
 import { useStore } from '../lib/store';
 import { waLink } from '../config';
 import { kubo } from '../lib/kubo';
@@ -9,7 +9,7 @@ import { IconChat } from './Icons';
 import { TLink } from './Transition';
 
 export function Magnetic({ children, strength = 3, padding = 70 }: { children: ReactNode; strength?: number; padding?: number }) {
-  if (!finePointer) return <>{children}</>;
+  if (!finePointer || lite) return <>{children}</>;
   return <Magnet padding={padding} magnetStrength={strength} maxOffset={18} spring={{ stiffness: 220, damping: 15 }} style={{ display: 'inline-block' }}>{children}</Magnet>;
 }
 

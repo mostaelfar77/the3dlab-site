@@ -12,9 +12,13 @@ import '@fontsource/ibm-plex-sans-arabic/600.css';
 import '@fontsource/ibm-plex-sans-arabic/700.css';
 import './styles/global.css';
 import App from './App';
+import { lite, whenQuiet } from './lib/device';
 import { initAnalytics } from './lib/analytics';
 
 initAnalytics();
+if (lite) document.documentElement.classList.add('lite');
+// Fetch the 3D engine while nothing is happening, so scrolling to a scene doesn't stop to load it.
+if (!import.meta.env.VITE_PREVIEW) addEventListener('load', () => setTimeout(() => whenQuiet(() => { void import('./three/Scene'); }), 2500), { once: true });
 
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 

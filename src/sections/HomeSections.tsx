@@ -26,7 +26,9 @@ export function Season() {
     if (reducedMotion()) return;
     if (lite) { // one steady slide the graphics chip does by itself
       const a = track.current!.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${dir === 'rtl' ? 50 : -50}%)` }], { duration: 48000, iterations: Infinity });
-      return () => a.cancel();
+      const io = new IntersectionObserver(([e]) => (e.isIntersecting ? a.play() : a.pause()));
+      io.observe(track.current!.parentElement!);
+      return () => { io.disconnect(); a.cancel(); };
     }
     const el = track.current!; let x = 0, v = 0, last = scrollY, raf = 0, on = false;
     const io = new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on && !raf) raf = requestAnimationFrame(loop); });
@@ -63,7 +65,7 @@ const DOORS = [
 export function Doors() {
   const { t, lang, dir } = useStore();
   const tilt = (e: React.PointerEvent<HTMLAnchorElement>) => {
-    if (!finePointer) return;
+    if (!finePointer || lite) return;
     const r = e.currentTarget.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
     e.currentTarget.style.setProperty('--rx', `${-y * 6}deg`); e.currentTarget.style.setProperty('--ry', `${x * 8}deg`);
@@ -84,7 +86,7 @@ export function Doors() {
                 <span className="door-cube" aria-hidden="true"><IsoCube size={132} mood={d.mood} /></span>
                 <span className="door-body">
                   <span className="door-t">
-                    {finePointer && lang === 'en'
+                    {finePointer && !lite && lang === 'en'
                       ? <VariableProximity label={c.t} fromFontVariationSettings="'wght' 600" toFontVariationSettings="'wght' 900" radius={160} falloff="gaussian" />
                       : c.t}
                   </span>
